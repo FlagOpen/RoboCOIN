@@ -1,0 +1,648 @@
+/* ============================================================
+   Base: reset, document rhythm, typography, shared primitives
+   ============================================================ */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--ff-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: -0.01em;
+  color: var(--ink-body);
+  /* One white sheet for the whole document. Sections are separated by rules and
+     whitespace, never by a change of ground. */
+  background: var(--paper);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  /* The bar is fixed across the top and the contents column is fixed at the
+     left, so the document is inset by both. Below the breakpoint the contents
+     column folds away and the page takes the width back. */
+  padding-top: var(--nav-h);
+}
+
+img, video, canvas, svg { display: block; max-width: 100%; }
+img, video { height: auto; }
+
+h1, h2, h3, h4, h5 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: var(--lh-heading);
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-h1); line-height: 1.06; letter-spacing: -0.032em; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); font-weight: 500; letter-spacing: -0.012em; }
+
+/* One grotesque at display scale, tracked tight: the editorial reading comes
+   from size, weight and whitespace rather than from a second family. */
+.section__title,
+.hero__title {
+  font-family: var(--ff-display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+
+a {
+  color: var(--c-blue);
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+a:hover { text-decoration: underline; }
+
+code, pre, kbd, samp { font-family: var(--ff-mono); }
+
+strong { font-weight: 620; color: var(--ink); }
+b { font-weight: 640; color: var(--ink); }
+
+::selection { background: var(--t-blue); color: var(--ink); }
+
+:focus-visible {
+  outline: var(--focus);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--r-xs);
+}
+
+/* ---- Skip link ---- */
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 200;
+  padding: 0.6rem 0.9rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-small);
+  transition: top var(--dur) var(--ease);
+}
+.skip-link:focus { top: 0.75rem; }
+
+/* ---- Layout shell ---- */
+.shell {
+  width: min(100% - var(--page-gutter) * 2, var(--article-w));
+  margin-inline: auto;
+}
+@media (max-width: 640px) {
+  .shell { width: min(100% - 1.75rem, var(--shell-max)); }
+}
+
+.prose { max-width: var(--prose-max); }
+.prose p { font-size: var(--fs-body); }
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-loose);
+  color: var(--ink-soft);
+  max-width: var(--prose-max);
+}
+
+/* ---- Section frame ---- */
+.section {
+  padding-block: var(--section-y);
+  border-top: 1px solid var(--line);
+}
+/* The cover settles into the abstract with no seam rule under “Read the
+   release”; the next sections keep their separators. */
+#top.cover + #abstract.section { border-top: 0; }
+.section--tinted { background: var(--paper); }
+
+/* The head is one column: the title takes the full measure so it sets on a
+   single line, and the section's argument follows underneath it as body copy
+   rather than sitting in a rail beside the heading. */
+.section__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  margin-bottom: clamp(1.1rem, 0.8rem + 1vw, 1.8rem);
+}
+.section__head--single { grid-template-columns: minmax(0, 1fr); }
+
+.section-num {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--ff-sans);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.8rem;
+}
+.section-num::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--c-blue);
+  flex: none;
+}
+.section-num b { color: var(--ink-mute); font-weight: 600; margin-right: 0.15em; }
+
+.section__title { max-width: none; }
+.section__aside {
+  max-width: none;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+  line-height: var(--lh-loose);
+}
+.section__aside p { margin-bottom: 0.5em; }
+
+/* ---- One reading size for section prose ----
+   Every section's running text is set like the abstract: 17px in the body ink.
+   Only captions, figure notes and mono labels stay smaller and grey — those
+   carry their own classes (figcap, fig__note, mono, section-num). */
+.section__aside,
+.section__aside p,
+.prose p,
+.lead,
+[class$='__lead'] p,
+[class$='__lead'] {
+  font-size: var(--fs-lead) !important;
+  line-height: 1.62 !important;
+  color: var(--ink-body) !important;
+}
+
+/* ---- Generic card / figure ---- */
+.panel {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+
+figure { margin: 0; }
+
+.caption {
+  font-size: var(--fs-small);
+  line-height: 1.7;
+  color: var(--ink-mute);
+  margin-top: 0.45rem;
+  max-width: var(--prose-max);
+}
+
+/* ---- Tables ---- */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+.tbl caption {
+  text-align: left;
+  font-size: var(--fs-small);
+  color: var(--ink-mute);
+  padding-bottom: 0.6rem;
+}
+.tbl th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+.tbl td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.tbl tbody tr:hover { background: var(--surface); }
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.55rem 1rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 550;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+.btn:hover { background: var(--surface-2); border-color: var(--ink-mute); }
+.btn--primary {
+  background: transparent;
+  border-color: var(--c-blue);
+  color: var(--c-blue);
+}
+.btn--primary:hover { background: var(--t-blue); border-color: var(--c-blue); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:disabled:hover { background: var(--paper); border-color: var(--line-strong); }
+
+/* ---- Segmented control ---- */
+.seg {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  gap: 2px;
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: var(--fs-micro);
+  font-weight: 550;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--r-xs);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--e-1);
+}
+
+/* ---- Screen-reader only ---- */
+.sr,
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   Journal figure frame
+   A figure carries a caption, the plot, and a note. The caption itself is
+   `FigCaption`, which every figure uses; this frame only owns its note and
+   the rule above the plate.
+   ============================================================ */
+.fig {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: clamp(0.7rem, 0.55rem + 0.5vw, 1rem) 0 clamp(0.75rem, 0.6rem + 0.5vw, 1.1rem);
+}
+
+.fig__note {
+  margin: 0.8rem 0 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-micro);
+  line-height: 1.6;
+  color: var(--ink-mute);
+  max-width: 92ch;
+}
+.fig__note b { color: var(--ink-soft); }
+
+/* ============================================================
+   Shared chart primitives
+   Every SVG figure in the site draws its axes from these classes, so the
+   grid weight, tick type and axis rule are identical figure to figure.
+   ============================================================ */
+.ch-grid { stroke: var(--line); stroke-width: 1; }
+.ch-grid--strong { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+.ch-axis { stroke: var(--line-strong); stroke-width: 1; }
+.ch-tick {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-tick);
+  fill: var(--ink-mute);
+}
+.ch-label {
+  font-family: var(--ff-sans);
+  font-size: var(--fs-micro);
+  fill: var(--ink-soft);
+}
+.ch-axis-title {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-tick);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--ink-mute);
+}
+.ch-value {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-tick);
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+/* Data marks grow in from the axis rather than appearing whole. */
+.ch-draw { transition: stroke-dashoffset var(--dur-4) var(--ease-out); }
+.ch-rise { transition: transform var(--dur-4) var(--ease-out); }
+
+/* ============================================================
+   Chart chrome and motion
+   The figures borrowed from the report's web companion: a quiet toolbar,
+   a readout that answers the pointer, a data table behind a disclosure, and
+   marks that grow in from their own baseline. Everything is decoration on a
+   chart that is complete at rest — the stage is only hidden while its
+   entrance is waiting to run.
+   ============================================================ */
+.chart-stage { transition: opacity 220ms var(--ease); }
+.chart-stage:not(.is-play) { opacity: 0; }
+@media print { .chart-stage:not(.is-play) { opacity: 1; } }
+
+.chart-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.55rem;
+}
+.chart-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.chart-tabs button {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-mute);
+  font: inherit;
+  font-size: var(--fs-micro);
+  padding: 0.25rem 0 0.35rem;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.chart-tabs button:hover { color: var(--ink); }
+.chart-tabs button[aria-pressed='true'] {
+  color: var(--c-blue);
+  border-bottom-color: var(--c-blue);
+}
+.chart-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 0;
+  background: transparent;
+  padding: 0.25rem 0;
+  color: var(--ink-mute);
+  font: inherit;
+  font-size: var(--fs-micro);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+.chart-replay:hover { color: var(--ink); }
+.chart-replay svg { width: 0.9em; height: 0.9em; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+.chart-readout {
+  min-height: 2.3em;
+  margin: 0.45rem 0 0;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.chart-readout b { color: var(--ink); font-weight: 560; }
+.chart-readout .mono { font-family: var(--ff-mono); font-size: 0.94em; }
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  align-items: center;
+  font-size: var(--fs-micro);
+  color: var(--ink-soft);
+}
+.chart-legend > span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.chart-legend i {
+  width: 0.55rem;
+  height: 0.55rem;
+  display: inline-block;
+  background: var(--swatch);
+  flex: none;
+}
+
+.chart-data {
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+.chart-data summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0;
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--fs-micro);
+  color: var(--ink-mute);
+}
+.chart-data summary::-webkit-details-marker { display: none; }
+.chart-data summary::before { content: '+'; color: var(--ink-soft); font-size: 1.1em; line-height: 1; }
+.chart-data[open] summary::before { content: '−'; }
+.chart-data summary:hover { color: var(--ink); }
+.chart-data__scroll { overflow-x: auto; }
+.chart-data__scroll table { width: max-content; min-width: 100%; }
+.chart-data table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+}
+.chart-data th,
+.chart-data td {
+  padding: 0.35rem 0.5rem 0.35rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.chart-data th {
+  color: var(--ink-mute);
+  font-weight: 500;
+  font-size: var(--fs-tick);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.chart-data td:first-child { color: var(--ink); }
+.chart-data td:last-child { text-align: right; padding-right: 0; }
+.chart-data th:last-child { text-align: right; padding-right: 0; }
+.chart-data .num { font-family: var(--ff-mono); }
+.chart-data .wrap td { white-space: normal; }
+@media (max-width: 640px) {
+  .chart-data table.data-table {
+    table-layout: fixed;
+    width: 100%;
+    min-width: 0;
+  }
+  .chart-data .data-table th,
+  .chart-data .data-table td {
+    white-space: normal;
+    padding: 0.3rem 0.2rem 0.3rem 0;
+    overflow-wrap: anywhere;
+  }
+  .chart-data .data-table th { font-size: 9px; letter-spacing: 0.02em; }
+  .chart-data .data-table td { font-size: 10px; }
+  .data-table--scene th:nth-child(1) { width: 28%; }
+  .data-table--scene th:nth-child(2) { width: 22%; }
+  .data-table--scene th:nth-child(3),
+  .data-table--scene th:nth-child(4),
+  .data-table--scene th:nth-child(5) { width: 12%; }
+  .data-table--scene th:nth-child(6) { width: 14%; }
+  .data-table--object th:nth-child(1) { width: 9%; }
+  .data-table--object th:nth-child(2) { width: 31%; }
+  .data-table--object th:nth-child(3),
+  .data-table--object th:nth-child(4),
+  .data-table--object th:nth-child(5) { width: 12%; }
+  .data-table--object th:nth-child(6) { width: 24%; }
+  .data-table--verb th:nth-child(1) { width: 32%; }
+  .data-table--verb th:nth-child(2),
+  .data-table--verb th:nth-child(3),
+  .data-table--verb th:nth-child(4),
+  .data-table--verb th:nth-child(5) { width: 17%; }
+}
+
+/* Marks grow from their own baseline. `--i` staggers a series. */
+@keyframes ch-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes ch-grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes ch-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes ch-rise {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ch-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+.is-play .chart-grow-x {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: ch-grow-x 900ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 12ms);
+}
+.is-play .chart-grow-y {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: ch-grow-y 850ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 9ms);
+}
+.is-play .chart-wipe { animation: ch-wipe 1100ms var(--ease-out) both; }
+.is-play .chart-rise {
+  animation: ch-rise 620ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 32ms);
+}
+.is-play .chart-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ch-pop 420ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-stage:not(.is-play) { opacity: 1; }
+  .is-play [class*='chart-'] { animation: none !important; }
+}
+
+/* ============================================================
+   Reveal on scroll
+   Content is visible by default; the observer only adds the entrance.
+   That way a failed observer, a print stylesheet or a crawler still sees
+   the whole page.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity var(--dur-4) var(--ease-out),
+      transform var(--dur-4) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.is-in { opacity: 1; transform: none; }
+  .reveal--scale { transform: translateY(10px) scale(0.985); }
+  .reveal--scale.is-in { transform: none; }
+}
+
+/* ---- Focus ---- */
+:where(a, button, input, select, summary):focus-visible {
+  outline: var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* ============================================================
+   Ambient motion
+   Loops that run unattended. All of them are long, low-amplitude and
+   non-essential, so they read as a live instrument rather than as an
+   animation demanding attention.
+   ============================================================ */
+@keyframes hc-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(2.5%, -1.5%, 0) scale(1.06); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes hc-pulse {
+  0%   { opacity: 0.85; transform: scale(1); }
+  50%  { opacity: 0.15; transform: scale(1.55); }
+  100% { opacity: 0.85; transform: scale(1); }
+}
+@keyframes hc-sweep {
+  0%   { transform: translateX(-110%); }
+  100% { transform: translateX(110%); }
+}
+@keyframes hc-dash {
+  to { stroke-dashoffset: -1000; }
+}
+@keyframes hc-scan {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  8%   { opacity: 0.7; }
+  92%  { opacity: 0.7; }
+  100% { transform: translateY(1200%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*='hc-'] { animation: none !important; }
+}
+
+/* prose runs the width of the column, so text and figures share one measure */
+.section__aside p,
+.section__body p,
+.foot p {
+  max-width: none;
+}

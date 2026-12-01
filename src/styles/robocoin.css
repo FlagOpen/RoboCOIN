@@ -1,0 +1,112 @@
+/* ============================================================
+   RoboCOIN — project layer
+   The shared editorial system is in tokens.css / base.css. This sheet adds
+   only the project's own surfaces: the warm cover, the night plates and the
+   dark-theme corrections for artwork that is painted directly.
+   ============================================================ */
+
+:root {
+  --cover-top: #dcecff;
+  --robo-warm: #f7f3ee;
+  --robo-cool: #f2f7fa;
+}
+
+body {
+  background-image: none;
+}
+
+/* The section number's dot is the project's copper, not the shared blue. */
+.section-num::before { background: var(--c-accent); }
+
+/* ---------- cover ---------- */
+html[data-theme='dark'] { --cover-top: #0f1c2b; }
+html[data-theme='dark'] .cover {
+  --ink: #e9eff5;
+  --ink-body: #c4d2dd;
+  --ink-soft: #9bafbe;
+  --ink-mute: #7e95a5;
+  --line: #22313e;
+  --line-strong: #34495a;
+  --paper: #0b131b;
+  --surface-2: #15232f;
+  background:
+    radial-gradient(70% 55% at 84% 4%, rgba(74, 122, 164, 0.28) 0%, rgba(11, 19, 27, 0) 62%),
+    radial-gradient(80% 60% at 6% 0%, rgba(36, 68, 98, 0.35) 0%, rgba(11, 19, 27, 0) 56%),
+    linear-gradient(180deg, #0f1c2b 0%, #0b131b 82%);
+}
+html[data-theme='dark'] .film { background: #101b25; }
+html[data-theme='dark'] .film__bar { background: #101b25; border-top-color: transparent; }
+html[data-theme='dark'] .cover__mark { filter: invert(1); opacity: 0.1; }
+html[data-theme='dark'] .cover__title,
+html[data-theme='dark'] .cover__tldr { color: var(--ink); }
+html[data-theme='dark'] .cover__byline { color: var(--ink-mute); }
+html[data-theme='dark'] .cover__filmcap { color: var(--ink-mute); }
+html[data-theme='dark'] .film__bar { background: #101b25; border-top-color: var(--line); }
+html[data-theme='dark'] .film__btn { color: var(--ink-body); }
+html[data-theme='dark'] .film__btn:hover { background: rgba(255,255,255,.08); color: var(--ink); }
+html[data-theme='dark'] .film__seek::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--c-accent) calc(var(--p,0)*100%), var(--line) calc(var(--p,0)*100%));
+}
+html[data-theme='dark'] .film__vol::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--ink-mute) calc(var(--p,0)*100%), var(--line) calc(var(--p,0)*100%));
+}
+
+/* ---------- masthead artwork ---------- */
+html[data-theme='dark'] .nav__logo { filter: invert(1) brightness(1.7); opacity: 0.92; }
+html[data-theme='dark'] .nav__wordmark { filter: invert(1); opacity: 0.94; }
+
+/* ---------- figure plates ----------
+   Dense figures stay on light paper in both themes, so their inks keep the
+   contrast they were drawn for. */
+html[data-theme='dark'] :is(.matrix, .tablewrap, .hetero, .rtml__card) {
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f5f9fc;
+  --line: #e9eff5;
+  --line-strong: #cad8e3;
+  --ink: #14202b;
+  --ink-body: #2b3a47;
+  --ink-soft: #55666f;
+  --ink-mute: #6d7f8c;
+  --c-blue: #1f5f96;
+  --c-accent: #a2552c;
+  --c-teal: #0f6f68;
+  --t-blue: #dfeaf6;
+  --t-accent: #f4e4d8;
+  --t-teal: #d9eee9;
+  color-scheme: light;
+}
+html[data-theme='dark'] :is(.dist-grid, .matrix, .tablewrap) { color: var(--ink-body); }
+html[data-theme='dark'] .card__plate { background: linear-gradient(180deg, #f4f6f7 0%, #e9edef 100%); }
+html[data-theme='dark'] .cmp thead th { background: #f5f9fc; }
+html[data-theme='dark'] .scene__env { background: rgba(255,255,255,.9); color: #55666f; }
+html[data-theme='dark'] .wall {
+  background: #ffffff;
+  padding: 2rem 2.2rem;
+  border-radius: 14px;
+}
+html[data-theme='dark'] .wall__name { color: #6d7f8c; }
+html[data-theme='dark'] .wall__link:hover .wall__name { color: #2b3a47; }
+
+
+/* ---------- selection / focus ---------- */
+::selection { background: var(--t-accent); color: var(--ink); }
+
+/* ---------- reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-4) var(--ease-out), transform var(--dur-4) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- print ---------- */
+@media print {
+  .nav, .toc, .notes, .qr, .film__bar, .filters { display: none !important; }
+  body { padding-top: 0; }
+  .section { break-inside: avoid; }
+}

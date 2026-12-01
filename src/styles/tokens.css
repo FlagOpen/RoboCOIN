@@ -1,0 +1,279 @@
+/* ============================================================
+   HumanCOIN display — design tokens
+   Single source of truth. No later layer may redefine these.
+   ============================================================ */
+
+:root {
+  /* ---- Type scale (fluid) ----
+     Reading text never goes below --fs-micro (13px). Two smaller steps exist
+     for narrow, non-prose roles only: in-figure tick/axis labels, and purely
+     decorative marks (monograms, icon glyphs). */
+  --fs-tick: 0.6875rem;   /* 11px — axis ticks & mono ordinals    */
+  --fs-mark: 0.625rem;    /* 10px — decorative marks ONLY         */
+  --fs-micro: 0.8125rem;  /* 13px — captions, footnotes, table heads */
+  --fs-small: 0.875rem;   /* 14px — captions, table body          */
+  --fs-body: 1rem;        /* 16px — body copy                     */
+  --fs-lead: 1.0625rem;   /* 17px — lead paragraphs               */
+  --fs-h4: 1.0625rem;     /* 17px */
+  --fs-h3: clamp(1.2rem, 1rem + 0.6vw, 1.5rem);       /* 19 → 24px */
+  --fs-h2: clamp(1.5rem, 1.25rem + 1vw, 2.1rem);      /* 24 → 34px */
+  --fs-h1: clamp(2rem, 1.6rem + 2.2vw, 3.2rem);       /* 32 → 51px */
+  --fs-stat: clamp(1.75rem, 1.4rem + 1.4vw, 2.4rem);
+  /* Cover title: the journal-cover title. Slightly smaller than h1 because
+     it is set in the display serif, which runs optically larger at equal size. */
+  --fs-cover: clamp(1.5rem, 1.02rem + 1.5vw, 2.45rem);
+  --fs-fig-num: 0.6875rem;
+
+  /* ---- Line heights ---- */
+  --lh-tight: 1.08;
+  --lh-heading: 1.2;
+  --lh-body: 1.58;
+  --lh-loose: 1.68;
+
+  /* ---- Families ----
+     One neutral grotesque carries the whole page, display sizes included. The
+     editorial reading comes from scale, tracking and whitespace, not from a
+     second family or from heavy weights. */
+  --ff-sans: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --ff-display: 'Montserrat', 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --ff-mono: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
+
+  /* ---- Neutrals (AA-checked against --paper) ---- */
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f5f9fc;
+  --line: #e9eff5;
+  --line-strong: #cad8e3;
+  --ink: #14202b;         /* 15.1:1 — headings */
+  --ink-body: #2b3a47;    /* 11.3:1 — body */
+  --ink-soft: #55666f;    /*  7.0:1 — secondary */
+  --ink-mute: #6d7f8c;    /*  5.0:1 — captions (AA for 13px+) */
+  /* Deep cool ground for the viewer stage and video frames only. */
+  --night: #0e1822;
+  --night-2: #14212d;
+  --night-3: #1d2f3f;
+
+  /* ---- Modality accents (each ≥4.5:1 as text on white) ---- */
+  --c-blue: #1f5f96;      /* L1 / vision      — 6.7:1 */
+  --c-teal: #0f6f68;      /* L2 / gaze        — 6.0:1 */
+  --c-violet: #6a4c9c;    /* L3 / neural      — 6.7:1 */
+  --c-amber: #8a6136;     /* EMG              — 5.6:1 */
+  --c-rose: #99505b;      /* events / errors  — 6.2:1 */
+  --c-slate: #4f6272;     /* neutral data     — 6.4:1 */
+  --c-accent: #2f5f9b;    /* RoboCOIN cover blue — 6.4:1 */
+
+  /* Tint fills (non-text use only) */
+  --t-blue: #dfeaf6;
+  --t-teal: #d9eee9;
+  --t-violet: #e8e0f3;
+  --t-rose: #f6eaec;
+  --t-amber: #f5efe4;
+  --t-accent: #e5effb;
+
+  /* ---- Figure palette ----
+     Categorical scale for charts that need more series than the six modality
+     accents provide. Ordered so the first four stay distinguishable in
+     greyscale, and so adjacent entries never read as one hue. */
+  --p-1: #1f5f96;
+  --p-2: #24707c;
+  --p-3: #5b8bb5;
+  --p-4: #8a6136;
+  --p-5: #99505b;
+  --p-6: #4f6272;
+  --p-7: #7c93a6;
+  --p-8: #a8b8c4;
+
+  /* Sequential ramp for heatmaps and density, low → high. */
+  --seq-0: #f3f7fa;
+  --seq-1: #e2ecf4;
+  --seq-2: #c6daea;
+  --seq-3: #9dbfd9;
+  --seq-4: #6b9dc4;
+  --seq-5: #3f77a4;
+  --seq-6: #1f4d73;
+
+  /* Diverging pair, for signed gains around a zero baseline. */
+  --div-neg: #99505b;
+  --div-pos: #1f5f96;
+
+  /* Bright variants that hold up on the dark cover / stage ground. */
+  --k-blue: #9cc3e2;
+  --k-teal: #9fd0d6;
+  --k-violet: #a9b8e0;
+  --k-amber: #d9b58c;
+  --k-rose: #d8a2a8;
+  --k-accent: #a9c9e8;
+
+  /* ---- Layout ---- */
+  --shell-max: 1240px;
+  /* The masthead's translucent ground; overridden for the night palette. */
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  /* The article column, and the contents column that sits to its left. The
+     article is centred on the viewport; the contents is not part of that
+     measure. The two only fit side by side on a wide viewport, so the article
+     gives up width before the contents is dropped: it runs the full 1180px
+     measure from ~1680 up, then shrinks smoothly to a 880px floor at 1360.
+     496px is the room the gutter takes — 2 × (20px margin + 208px column +
+     20px gap) — so at the floor the column still clears the article. */
+  --article-w: clamp(860px, 100vw - 560px, 1040px);
+  /* The page's own side margin: it opens up with the viewport so wide screens
+     keep a generous gutter instead of a slab running to the edges. */
+  --page-gutter: clamp(1.5rem, 5vw, 6rem);
+  --toc-w: 208px;
+  --toc-gap: 1.25rem;
+  --shell-wide: 1440px;
+  --prose-max: 68ch;
+  --gap: clamp(0.9rem, 0.7rem + 0.9vw, 1.6rem);
+  --gap-sm: clamp(0.55rem, 0.45rem + 0.4vw, 0.9rem);
+  --section-y: clamp(2.1rem, 1.6rem + 2.2vw, 3.6rem);
+  --nav-h: 56px;
+
+  /* ---- Radii ---- */
+  --r-xs: 3px;
+  --r-sm: 5px;
+  --r-md: 10px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+
+  /* ---- Elevation (3 levels) ---- */
+  --e-1: 0 1px 2px rgba(20, 32, 43, 0.05), 0 1px 3px rgba(20, 32, 43, 0.04);
+  --e-2: 0 2px 6px rgba(20, 32, 43, 0.05), 0 10px 28px rgba(20, 32, 43, 0.06);
+  --e-3: 0 6px 16px rgba(20, 32, 43, 0.07), 0 24px 60px rgba(20, 32, 43, 0.09);
+  --e-night: 0 18px 60px rgba(10, 16, 12, 0.5);
+
+  /* ---- Motion ----
+     Four steps, used by role rather than by taste:
+     --dur-1 micro-feedback · --dur-2 state change · --dur-3 entrance
+     --dur-4 figure draw · --dur-5 ambient (loops, drift). */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 380ms;
+  --dur-4: 760ms;
+  --dur-5: 1400ms;
+  --dur: var(--dur-2);          /* legacy alias */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  /* Delay applied between consecutive items of one group. */
+  --stagger: 45ms;
+  --stagger-slow: 90ms;
+
+  /* ---- Focus ---- */
+  --focus: 2px solid var(--c-blue);
+  --focus-offset: 2px;
+}
+
+/* ============================================================
+   Night palette
+   ------------------------------------------------------------
+   The switch resolves to <html data-theme="dark">. Only colour tokens
+   change; type, spacing and layout are shared with the light sheet.
+   Figures and dense instrument panels keep a light paper plate (see
+   dark.css), so their existing inks and chart palettes stay legible.
+   ============================================================ */
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #0b131b;
+  --surface: #101b25;
+  --surface-2: #15232f;
+  --line: #22313e;
+  --line-strong: #34495a;
+  --ink: #e9eff5;
+  --ink-body: #c4d2dd;
+  --ink-soft: #9bafbe;
+  --ink-mute: #7e95a5;
+
+  --nav-bg: rgba(11, 19, 27, 0.86);
+
+  --c-blue: #8cbce2;
+  --c-teal: #7fc9c2;
+  --c-violet: #b6a4de;
+  --c-amber: #d9ad7c;
+  --c-rose: #d9a1a9;
+  --c-slate: #9db3c3;
+  --c-accent: #8cbce2;
+
+  --t-blue: #182a3a;
+  --t-teal: #15302f;
+  --t-violet: #241f38;
+  --t-rose: #33232b;
+  --t-amber: #30281e;
+  --t-accent: #16283a;
+
+  --p-1: #8cbce2;
+  --p-2: #7fc0c9;
+  --p-3: #a8c8e2;
+  --p-4: #d9ad7c;
+  --p-5: #d9a1a9;
+  --p-6: #9db3c3;
+  --p-7: #7d96a8;
+  --p-8: #5e7484;
+
+  --seq-0: #0f1a24;
+  --seq-1: #142433;
+  --seq-2: #1c3346;
+  --seq-3: #294b63;
+  --seq-4: #3b6888;
+  --seq-5: #5689ad;
+  --seq-6: #83b4d8;
+
+  --div-neg: #d9a1a9;
+  --div-pos: #8cbce2;
+
+  --e-1: 0 1px 2px rgba(0, 0, 0, 0.38), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --e-2: 0 2px 6px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.32);
+  --e-3: 0 6px 16px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.42);
+  --e-night: 0 18px 60px rgba(0, 0, 0, 0.55);
+
+  --focus: 2px solid var(--c-blue);
+}
+
+
+@media (max-width: 1359px) {
+  :root {
+    --article-w: 1040px;
+  }
+}
+
+/* Fonts, self-hosted: Jost carries the body, Montserrat the display sizes —
+   the pair the reference page sets its research reading in. Both are variable
+   files, Latin subset only; Chinese text falls through to the system CJK face,
+   which is why the CJK families stay in both stacks. */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/jost-var-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/montserrat-var-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+    --dur-5: 0ms;
+    --dur: 0ms;
+    --stagger: 0ms;
+    --stagger-slow: 0ms;
+  }
+}

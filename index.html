@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>RoboCOIN: Open-Sourced Bimanual Robot Dataset</title>
+    <meta
+      name="description"
+      content="Open-source bimanual manipulation dataset: 183,412 real-world trajectories from 15 robot platforms, 16 scenarios, 421 tasks, with 3-level annotations."
+    />
+    <meta
+      name="keywords"
+      content="RoboCOIN, bimanual manipulation, robot dataset, multi-embodiment, dual-arm, humanoid, imitation learning, embodied AI, BAAI, CoRobot, RTML"
+    />
+    <meta name="author" content="BAAI · AhaData Group" />
+    <meta name="application-name" content="RoboCOIN" />
+    <meta name="apple-mobile-web-app-title" content="RoboCOIN" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <link rel="canonical" href="https://flagopen.github.io/RoboCOIN/" />
+    <link rel="alternate" hreflang="en" href="https://flagopen.github.io/RoboCOIN/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://flagopen.github.io/RoboCOIN/?lang=zh" />
+    <link rel="alternate" hreflang="x-default" href="https://flagopen.github.io/RoboCOIN/" />
+
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./logos/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./logos/favicon-32-dark.png" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="./logos/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <script>
+      ;(() => {
+        try {
+          const stored = localStorage.getItem('robocoin-theme')
+          const mode = stored === 'light' || stored === 'dark' ? stored : 'system'
+          const dark =
+            mode === 'dark' ||
+            (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          const theme = dark ? 'dark' : 'light'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.dataset.themeMode = mode
+          document.documentElement.style.colorScheme = theme
+          const meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', dark ? '#0b131b' : '#ffffff')
+        } catch {
+          /* the light default is fine */
+        }
+      })()
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:site_name" content="RoboCOIN" />
+    <meta property="og:url" content="https://flagopen.github.io/RoboCOIN/" />
+    <meta property="og:title" content="RoboCOIN: Open-Sourced Bimanual Robot Dataset" />
+    <meta
+      property="og:description"
+      content="183,412 real-world bimanual trajectories from 15 robot platforms, 16 scenarios and 421 tasks — one open corpus, three annotation levels."
+    />
+    <meta property="og:image" content="https://flagopen.github.io/RoboCOIN/og.jpg" />
+    <meta property="og:image:secure_url" content="https://flagopen.github.io/RoboCOIN/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="RoboCOIN — an open-source bimanual robot dataset from 15 platforms" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RoboCOIN: Open-Sourced Bimanual Robot Dataset" />
+    <meta
+      name="twitter:description"
+      content="183,412 real-world bimanual trajectories from 15 robot platforms, 16 scenarios and 421 tasks — one open corpus, three annotation levels."
+    />
+    <meta name="twitter:image" content="https://flagopen.github.io/RoboCOIN/og.jpg" />
+    <meta name="twitter:image:alt" content="RoboCOIN — an open-source bimanual robot dataset from 15 platforms" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://flagopen.github.io/RoboCOIN/#organization",
+      "name": "Beijing Academy of Artificial Intelligence",
+      "alternateName": "BAAI",
+      "url": "https://www.baai.ac.cn/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://flagopen.github.io/RoboCOIN/logos/baai-community.png"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://flagopen.github.io/RoboCOIN/#website",
+      "url": "https://flagopen.github.io/RoboCOIN/",
+      "name": "RoboCOIN",
+      "description": "Open-source bimanual manipulation dataset with 183,412 real-world trajectories from 15 robot platforms, 16 scenarios and 421 tasks.",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://flagopen.github.io/RoboCOIN/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://flagopen.github.io/RoboCOIN/#dataset"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://flagopen.github.io/RoboCOIN/#dataset",
+      "name": "RoboCOIN",
+      "alternateName": "RoboCOIN: An Open-Sourced Bimanual Robotic Data Collection for Integrated Manipulation",
+      "description": "A multi-embodiment bimanual manipulation dataset with 183,412 real-world trajectories from 15 robotic platforms, 16 scenarios, 421 tasks and hierarchical trajectory-, segment- and frame-level annotations.",
+      "url": "https://flagopen.github.io/RoboCOIN/",
+      "identifier": "arXiv:2511.17441",
+      "datePublished": "2025-11-21",
+      "dateModified": "2025-12-01",
+      "version": "1.0",
+      "license": "https://github.com/FlagOpen/RoboCOIN",
+      "isAccessibleForFree": true,
+      "keywords": [
+        "bimanual manipulation",
+        "robot learning",
+        "multi-embodiment",
+        "imitation learning",
+        "robot dataset",
+        "teleoperation"
+      ],
+      "creator": {
+        "@id": "https://flagopen.github.io/RoboCOIN/#organization"
+      },
+      "publisher": {
+        "@id": "https://flagopen.github.io/RoboCOIN/#organization"
+      },
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://flagopen.github.io/RoboCOIN/og.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "thumbnailUrl": "https://flagopen.github.io/RoboCOIN/og.jpg",
+      "sameAs": [
+        "https://github.com/FlagOpen/RoboCOIN",
+        "https://arxiv.org/abs/2511.17441",
+        "https://flagopen.github.io/RoboCOIN-DataManager/"
+      ],
+      "citation": {
+        "@id": "https://flagopen.github.io/RoboCOIN/#paper"
+      },
+      "isPartOf": {
+        "@id": "https://flagopen.github.io/RoboCOIN/#website"
+      },
+      "distribution": {
+        "@type": "DataDownload",
+        "name": "RoboCOIN dataset and toolchain",
+        "contentUrl": "https://github.com/FlagOpen/RoboCOIN",
+        "encodingFormat": "application/octet-stream",
+        "license": "https://github.com/FlagOpen/RoboCOIN"
+      },
+      "measurementTechnique": "Human teleoperation across 15 robot platforms",
+      "variableMeasured": [
+        "15 robot platforms",
+        "183,412 trajectories",
+        "16 scenarios",
+        "421 tasks",
+        "3 annotation levels"
+      ]
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://flagopen.github.io/RoboCOIN/#paper",
+      "headline": "RoboCOIN: An Open-Sourced Bimanual Robotic Data Collection for Integrated Manipulation",
+      "name": "RoboCOIN: An Open-Sourced Bimanual Robotic Data Collection for Integrated Manipulation",
+      "url": "https://arxiv.org/abs/2511.17441",
+      "identifier": "arXiv:2511.17441",
+      "datePublished": "2025-11-21",
+      "inLanguage": "en",
+      "abstract": "RoboCOIN is an open-sourced bimanual robotic data collection for integrated manipulation, with 183,412 real-world trajectories from 15 robot platforms, 16 scenarios and 421 tasks.",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Shihan Wu"
+        },
+        {
+          "@type": "Person",
+          "name": "Xuecheng Liu"
+        },
+        {
+          "@type": "Person",
+          "name": "Shaoxuan Xie"
+        },
+        {
+          "@type": "Person",
+          "name": "Pengwei Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Xinghang Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Bowen Yang"
+        },
+        {
+          "@type": "Person",
+          "name": "Zhe Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Kai Zhu"
+        },
+        {
+          "@type": "Person",
+          "name": "Hongyu Wu"
+        },
+        {
+          "@type": "Person",
+          "name": "Yiheng Liu"
+        },
+        {
+          "@type": "Person",
+          "name": "Zhaoye Long"
+        },
+        {
+          "@type": "Person",
+          "name": "Yue Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Chong Liu"
+        },
+        {
+          "@type": "Person",
+          "name": "Dihan Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Ziqiang Ni"
+        },
+        {
+          "@type": "Person",
+          "name": "Xiang Yang"
+        },
+        {
+          "@type": "Person",
+          "name": "You Liu"
+        },
+        {
+          "@type": "Person",
+          "name": "Ruoxuan Feng"
+        },
+        {
+          "@type": "Person",
+          "name": "Runtian Xu"
+        },
+        {
+          "@type": "Person",
+          "name": "Lei Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Denghang Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Chenghao Jin"
+        },
+        {
+          "@type": "Person",
+          "name": "Anlan Yin"
+        },
+        {
+          "@type": "Person",
+          "name": "Xinlong Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Zhenguo Sun"
+        },
+        {
+          "@type": "Person",
+          "name": "Junkai Zhao"
+        },
+        {
+          "@type": "Person",
+          "name": "Mengfei Du"
+        },
+        {
+          "@type": "Person",
+          "name": "Mingyu Cao"
+        },
+        {
+          "@type": "Person",
+          "name": "Xiansheng Chen"
+        },
+        {
+          "@type": "Person",
+          "name": "Hongyang Cheng"
+        },
+        {
+          "@type": "Person",
+          "name": "Xiaojie Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Yankai Fu"
+        },
+        {
+          "@type": "Person",
+          "name": "Ning Chen"
+        },
+        {
+          "@type": "Person",
+          "name": "Cheng Chi"
+        },
+        {
+          "@type": "Person",
+          "name": "Sixiang Chen"
+        },
+        {
+          "@type": "Person",
+          "name": "Huaihai Lyu"
+        },
+        {
+          "@type": "Person",
+          "name": "Xiaoshuai Hao"
+        },
+        {
+          "@type": "Person",
+          "name": "Yequan Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Bo Lei"
+        },
+        {
+          "@type": "Person",
+          "name": "Dong Liu"
+        },
+        {
+          "@type": "Person",
+          "name": "Xi Yang"
+        },
+        {
+          "@type": "Person",
+          "name": "Yance Jiao"
+        },
+        {
+          "@type": "Person",
+          "name": "Tengfei Pan"
+        },
+        {
+          "@type": "Person",
+          "name": "Yunyan Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Songjing Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Ziqian Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Xu Liu"
+        },
+        {
+          "@type": "Person",
+          "name": "Ji Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Caowei Meng"
+        },
+        {
+          "@type": "Person",
+          "name": "Zhizheng Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Jiyang Gao"
+        },
+        {
+          "@type": "Person",
+          "name": "Song Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Xiaokun Leng"
+        },
+        {
+          "@type": "Person",
+          "name": "Zhiqiang Xie"
+        },
+        {
+          "@type": "Person",
+          "name": "Zhenzhen Zhou"
+        },
+        {
+          "@type": "Person",
+          "name": "Peng Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Wu Yang"
+        },
+        {
+          "@type": "Person",
+          "name": "Yandong Guo"
+        },
+        {
+          "@type": "Person",
+          "name": "Yichao Zhu"
+        },
+        {
+          "@type": "Person",
+          "name": "Suibing Zheng"
+        },
+        {
+          "@type": "Person",
+          "name": "Hao Cheng"
+        },
+        {
+          "@type": "Person",
+          "name": "Xinmin Ding"
+        },
+        {
+          "@type": "Person",
+          "name": "Yang Yue"
+        },
+        {
+          "@type": "Person",
+          "name": "Huanqian Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Chi Chen"
+        },
+        {
+          "@type": "Person",
+          "name": "Jingrui Pang"
+        },
+        {
+          "@type": "Person",
+          "name": "YuXi Qian"
+        },
+        {
+          "@type": "Person",
+          "name": "Haoran Geng"
+        },
+        {
+          "@type": "Person",
+          "name": "Lianli Gao"
+        },
+        {
+          "@type": "Person",
+          "name": "Haiyuan Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Bin Fang"
+        },
+        {
+          "@type": "Person",
+          "name": "Gao Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Yaodong Yang"
+        },
+        {
+          "@type": "Person",
+          "name": "Hao Dong"
+        },
+        {
+          "@type": "Person",
+          "name": "He Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Hang Zhao"
+        },
+        {
+          "@type": "Person",
+          "name": "Yadong Mu"
+        },
+        {
+          "@type": "Person",
+          "name": "Di Hu"
+        },
+        {
+          "@type": "Person",
+          "name": "Hao Zhao"
+        },
+        {
+          "@type": "Person",
+          "name": "Tiejun Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Shanghang Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Yonghua Lin"
+        },
+        {
+          "@type": "Person",
+          "name": "Zhongyuan Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Guocai Yao"
+        }
+      ],
+      "about": {
+        "@id": "https://flagopen.github.io/RoboCOIN/#dataset"
+      },
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "arXiv preprint"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://flagopen.github.io/RoboCOIN/#software",
+      "name": "CoRobot",
+      "description": "RoboCOIN's processing framework for RTML quality assessment, automatic annotation and unified multi-embodiment management.",
+      "codeRepository": "https://github.com/FlagOpen/RoboCOIN",
+      "programmingLanguage": "Python",
+      "license": "https://github.com/FlagOpen/RoboCOIN",
+      "isPartOf": {
+        "@id": "https://flagopen.github.io/RoboCOIN/#dataset"
+      }
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>
+      <div style="max-width: 52rem; margin: 3rem auto; padding: 0 1.5rem; font-family: system-ui, sans-serif; color: #14202b">
+        <p style="font: 600 0.75rem/1.4 monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #55666f">
+          RoboCOIN · BAAI AhaData Group
+        </p>
+        <h1 style="font-size: 2rem; line-height: 1.2; margin: 0.5rem 0 1rem">
+          An open-sourced multi-embodiment bimanual manipulation dataset.
+        </h1>
+        <p>
+          180,000+ real-world demonstrations from 15 robotic platforms, across 16 scenarios and 421 tasks,
+          annotated at trajectory, segment and frame level.
+        </p>
+        <p>
+          <a href="https://github.com/FlagOpen/RoboCOIN">GitHub</a> ·
+          <a href="https://arxiv.org/abs/2511.17441">Technical report</a> ·
+          <a href="https://flagopen.github.io/RoboCOIN-DataManager/">Data manager</a>
+        </p>
+        <p style="color: #55666f">Enable JavaScript to see the full release page.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -5,6 +5,7 @@ import SectionHead from '@/components/SectionHead.vue'
 import FigCaption from '@/components/FigCaption.vue'
 import RobotOrbit from '@/components/RobotOrbit.vue'
 import SceneRibbon from '@/components/SceneRibbon.vue'
+import SubsectionHead from '@/components/SubsectionHead.vue'
 import TaxonomySection from '@/sections/TaxonomySection.vue'
 import AnimatedNumber from '@/components/AnimatedNumber.vue'
 
@@ -29,19 +30,15 @@ const { t } = useI18n()
         <FigCaption :n="DISTRIBUTION.figure.num" :title="DISTRIBUTION.figure.title" :aside="DISTRIBUTION.figure.tags" />
 
         <div class="fig3">
-          <section class="dp dp--robots" aria-labelledby="dp-robots">
-            <header class="dp__head">
-              <p id="dp-robots" class="dp__title"><span>a</span>{{ t({ en: 'Robot distribution', zh: '机器人本体分布' }) }}</p>
-              <p class="dp__note">{{ t({ en: '15 platforms · 183,412 trajectories', zh: '15 个平台 · 183,412 条轨迹' }) }}</p>
-            </header>
+          <section id="distribution-robots" class="dp dp--robots" aria-labelledby="dp-robots">
+            <SubsectionHead id="dp-robots" num="02.a" :label="{ en: 'Robot distribution', zh: '机器人本体分布' }"
+              :lead="{ en: '183,412 real-world trajectories from 15 robot platforms, read by body class and end effector. The rose gives each platform’s share; the rings compare dual-arm, semi-humanoid and humanoid bodies.', zh: '来自 15 个机器人平台的 183,412 条真实轨迹，按本体类型与末端执行器阅读。玫瑰图给出各平台占比，圆环比较双臂、半人形与人形本体。' }" />
             <RobotOrbit />
           </section>
 
           <section id="distribution-scenes" class="dp dp--scenes" aria-labelledby="dp-scenes">
-            <header class="dp__head">
-              <p id="dp-scenes" class="dp__title"><span>b</span>{{ t({ en: 'Scene distribution', zh: '场景分布' }) }}</p>
-              <p class="dp__note">{{ t({ en: '16 scenes · share of scene tags', zh: '16 个场景 · 场景标签占比' }) }}</p>
-            </header>
+            <SubsectionHead id="dp-scenes" num="02.b" :label="{ en: 'Scene distribution', zh: '场景分布' }"
+              :lead="{ en: '111,143 scene tags across 16 scene classes, grouped into residential, commercial and working environments. The ribbon gives each scene’s share of the annotated corpus.', zh: '来自 16 个场景类别的 111,143 个场景标签，按住宅、商业与工作环境分组。色带给出各场景在标注语料中的占比。' }" />
             <SceneRibbon />
           </section>
 

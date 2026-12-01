@@ -36,7 +36,7 @@ const nf = new Intl.NumberFormat('en-US')
   <div class="taskdist">
     <section id="task-actions" class="dp dp--actions" aria-labelledby="task-actions-title">
       <header class="dp__head">
-        <p id="task-actions-title" class="dp__title"><span>c</span>{{ t({ en: 'Action distribution', zh: '动作分布' }) }}</p>
+        <p id="task-actions-title" class="dp__title">{{ t({ en: 'Action distribution', zh: '动作分布' }) }}</p>
         <p class="dp__note">{{ t({ en: 'all verb types · log scale · hover to inspect', zh: '全部动词类别 · 对数刻度 · 悬停查看' }) }}</p>
       </header>
       <div class="twocharts">
@@ -55,7 +55,7 @@ const nf = new Intl.NumberFormat('en-US')
 
     <section id="task-objects" class="dp dp--objects" aria-labelledby="task-objects-title">
       <header class="dp__head">
-        <p id="task-objects-title" class="dp__title"><span>d</span>{{ t({ en: 'Object distribution', zh: '物体分布' }) }}</p>
+        <p id="task-objects-title" class="dp__title">{{ t({ en: 'Object distribution', zh: '物体分布' }) }}</p>
         <p class="dp__note">{{ t({ en: 'all classes per material · log scale · hover to inspect', zh: '每种材质的全部类别 · 对数刻度 · 悬停查看' }) }}</p>
       </header>
       <div class="threecharts">

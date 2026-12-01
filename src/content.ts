@@ -51,8 +51,8 @@ export const NAV: NavItem[] = [
   {
     id: 'distribution', num: '02', label: b('Data distribution', '数据分布'),
     children: [
-      { id: 'distribution-scale', label: b('Scale', '规模') },
-      { id: 'distribution-scenes', label: b('Scenes', '场景') },
+      { id: 'distribution-robots', label: b('Robot distribution', '机器人分布') },
+      { id: 'distribution-scenes', label: b('Scene distribution', '场景分布') },
       { id: 'task-taxonomy', label: b('Task taxonomy', '任务分类') },
     ],
   },

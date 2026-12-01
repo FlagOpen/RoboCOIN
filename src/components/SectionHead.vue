@@ -22,7 +22,9 @@ const { t } = useI18n()
 .sec-head__lead { max-width: var(--prose-max); margin: 0.9rem 0 0; font-size: var(--fs-lead); line-height: 1.62; color: var(--ink-body); }
 @media (max-width: 700px) { .sec-head__title { max-width: none; } }
 
-/* Sections 03–07: let headings and lead copy reach the right edge before wrapping. */
+/* Section 02 and sections 03–07: let headings and lead copy reach the right edge before wrapping. */
+:global(#distribution .sec-head__title),
+:global(#distribution .sec-head__lead),
 :global(#pyramid .sec-head__title),
 :global(#comparison .sec-head__title),
 :global(#framework .sec-head__title),

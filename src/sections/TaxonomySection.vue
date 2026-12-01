@@ -2,7 +2,7 @@
 import { onBeforeUnmount, ref } from 'vue'
 import { DEMOS, TAXONOMY } from '@/content'
 import { useI18n } from '@/composables/useI18n'
-import SectionHead from '@/components/SectionHead.vue'
+import SubsectionHead from '@/components/SubsectionHead.vue'
 import FigCaption from '@/components/FigCaption.vue'
 import TaskDistributions from '@/components/TaskDistributions.vue'
 
@@ -46,13 +46,13 @@ onBeforeUnmount(resetDemo)
 
 <template>
   <div id="task-taxonomy" class="task-taxonomy">
-      <SectionHead :num="TAXONOMY.num" :label="TAXONOMY.label" :title="TAXONOMY.title" :lead="TAXONOMY.lead">
+      <SubsectionHead id="dp-taxonomy" num="02.c" :label="TAXONOMY.label" :lead="TAXONOMY.lead">
         <div class="taxstats">
           <span v-for="s in TAXONOMY.stats" :key="s.label.en" class="taxstats__item">
             <b>{{ s.value }}</b>{{ t(s.label) }}
           </span>
         </div>
-      </SectionHead>
+      </SubsectionHead>
 
       <TaskDistributions />
 

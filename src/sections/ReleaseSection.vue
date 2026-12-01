@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { RELEASE, LINKS } from '@/content'
+import { RELEASE } from '@/content'
 import { useI18n } from '@/composables/useI18n'
 import SectionHead from '@/components/SectionHead.vue'
 import CiteBlock from '@/components/CiteBlock.vue'
 import TerminalInstall from '@/components/TerminalInstall.vue'
 
 const { t } = useI18n()
-const commandLinks = [LINKS.github, LINKS.report, LINKS.data]
 </script>
 
 <template>
@@ -32,11 +31,6 @@ const commandLinks = [LINKS.github, LINKS.report, LINKS.data]
             <aside class="release__aside">
               <div class="release__qrcard"><img :src="'media/qrcode.png'" width="396" height="396" alt="RoboCOIN WeChat group QR code" loading="lazy" /></div>
               <p class="release__wechat">{{ t(RELEASE.wechat) }}</p>
-              <div class="release__links">
-                <a v-for="(c, i) in RELEASE.commands" :key="c.label.en" :href="commandLinks[i]" target="_blank" rel="noopener noreferrer">
-                  <span>{{ t(c.label) }}</span><span aria-hidden="true">↗</span>
-                </a>
-              </div>
             </aside>
           </div>
           <p class="release__text release__text--foot">{{ t(RELEASE.startBody) }}</p>
@@ -63,17 +57,13 @@ const commandLinks = [LINKS.github, LINKS.report, LINKS.data]
 .release__facts p { margin: 0; display: flex; align-items: baseline; gap: 0.4rem; }
 .release__facts b { font-family: var(--ff-display); font-size: 1.2rem; font-weight: 500; color: var(--ink); letter-spacing: -0.02em; }
 .release__facts span { font-size: var(--fs-tick); color: var(--ink-mute); }
-.release__body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(220px, 0.65fr); align-items: stretch; gap: clamp(1.2rem, 1rem + 2vw, 2.8rem); padding-top: 1.1rem; }
+.release__body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.7fr); align-items: stretch; gap: clamp(1.2rem, 1rem + 2vw, 2.8rem); padding-top: 1.1rem; }
 .release__k { margin: 0 0 0.6rem; font-size: var(--fs-tick); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
 .release__start { display: flex; flex-direction: column; min-width: 0; }
 .release__aside { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-.release__qrcard { width: 124px; padding: 7px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
+.release__qrcard { width: min(100%, 240px); padding: 10px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
 .release__qrcard img { display: block; width: 100%; height: auto; border-radius: 4px; }
-.release__wechat { margin: 0.65rem 0 0; max-width: 30ch; font-size: var(--fs-mark); line-height: 1.6; color: var(--ink-mute); }
-.release__links { display: flex; flex-direction: column; width: 100%; gap: 0.1rem; margin-top: auto; padding-top: 0.8rem; border-top: 1px solid var(--line); }
-.release__links a { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; padding: 0.27rem 0; font-size: var(--fs-tick); color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; transition: color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease); }
-.release__links a span:last-child { color: var(--c-accent); font-size: 0.85em; }
-.release__links a:hover { color: var(--ink); border-bottom-color: var(--line-strong); }
+.release__wechat { margin: 0.75rem 0 0; max-width: 32ch; font-size: var(--fs-mark); line-height: 1.6; color: var(--ink-mute); }
 .release__text { margin: 0; max-width: 58ch; font-size: var(--fs-micro); line-height: 1.65; color: var(--ink-soft); }
 .release__text--foot { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); max-width: none; }
 
@@ -82,9 +72,9 @@ const commandLinks = [LINKS.github, LINKS.report, LINKS.data]
 
 @media (max-width: 820px) {
   .release__body { grid-template-columns: minmax(0, 1fr); }
-  .release__aside { display: grid; grid-template-columns: 124px minmax(0, 1fr); column-gap: 1rem; align-items: start; }
+  .release__aside { display: grid; grid-template-columns: 180px minmax(0, 1fr); column-gap: 1rem; align-items: start; }
+  .release__qrcard { width: 180px; }
   .release__wechat { margin-top: 0; max-width: 40ch; }
-  .release__links { grid-column: 1 / -1; margin-top: 0.9rem; }
 }
 @media (max-width: 560px) {
   .release__facts { gap: 1rem; }

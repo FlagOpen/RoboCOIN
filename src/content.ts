@@ -59,8 +59,9 @@ export const NAV: NavItem[] = [
   { id: 'pyramid', num: '03', label: b('Hierarchical annotation', '分层标注') },
   { id: 'comparison', num: '04', label: b('Comparison', '对比') },
   { id: 'framework', num: '05', label: b('CoRobot framework', 'CoRobot 框架') },
-  { id: 'community', num: '06', label: b('Community', '生态') },
-  { id: 'release', num: '07', label: b('Release & cite', '发布与引用') },
+  { id: 'community', num: '06', label: b('Contributors', '共建机构') },
+  { id: 'usage', num: '07', label: b('Usage', '使用') },
+  { id: 'release', num: '08', label: b('Release & cite', '发布与引用') },
 ]
 
 export interface Note { term: Bi; gloss: Bi }
@@ -98,6 +99,11 @@ export const NOTES: Record<string, Note[]> = {
   community: [
     { term: b('Collaborator', '合作机构'), gloss: b('A company or university that contributed platforms, operators, scenes or annotation effort to the corpus.', '为语料库提供平台、操作员、场景或标注工作的公司或高校。') },
     { term: b('Host', '主办机构'), gloss: b('BAAI coordinates the release and hosts the dataset, the toolchain and their documentation.', '智源研究院协调本次发布，并托管数据集、工具链及其文档。') },
+  ],
+  usage: [
+    { term: b('VLA', 'VLA'), gloss: b('Vision-language-action policies: models that map an instruction and a camera view to motor commands, pre-trained or fine-tuned on this corpus.', '视觉-语言-动作策略：把指令与相机画面映射为电机指令的模型，在本语料库上做预训练或微调。') },
+    { term: b('WAM', 'WAM'), gloss: b('World-action models: they learn how an action changes the scene, then use that prediction to act.', '世界动作模型：学习动作如何改变场景，并用这一预测来行动。') },
+    { term: b('Benchmark', '评测基准'), gloss: b('An evaluation suite that scores a policy on held-out manipulation tasks from the corpus.', '用语料库中留出的操作任务对策略打分的评测套件。') },
   ],
   release: [
     { term: b('Open source', '开源'), gloss: b('The dataset, schema and tooling are released for research use; the repository carries the current access terms.', '数据集、模式与工具面向研究用途发布；当前访问条款见代码仓库。') },
@@ -214,7 +220,7 @@ export const DISTRIBUTION = {
   ),
   stats: [
     { value: '183,412', label: b('Recorded trajectories', '已录轨迹'), sub: b('summed over 15 platforms', '15 个平台合计') },
-    { value: '111,143', label: b('Scene tags', '场景标签'), sub: b('16 scene classes', '16 个场景类别') },
+    { value: '16', label: b('Scenarios', '场景'), sub: b('residential · commercial · working', '住宅 · 商业 · 工作') },
     { value: '36', label: b('Action verbs', '动作动词'), sub: b('low + high coordination', '低协调 + 高协调') },
     { value: '432', label: b('Object classes', '物体类别'), sub: b('rigid · hinged · deformable', '刚性 · 铰链 · 可变形') },
   ],
@@ -571,11 +577,21 @@ export const FRAMEWORK = {
 
 export const COMMUNITY = {
   num: '06',
-  label: b('Community', '生态'),
+  label: b('Contributors', '共建机构'),
   title: b('Built with the labs that build the robots.', '与制造机器人的实验室共同构建。'),
   lead: b(
     'RoboCOIN is a collaboration between the Beijing Academy of Artificial Intelligence and the robotics companies and university groups whose platforms, operators and scenes make the corpus. The wall below lists the institutions that took part in the collection.',
     'RoboCOIN 由北京智源人工智能研究院与提供平台、操作员与场景的机器人公司和高校团队共同构建。下方列出参与采集的机构。',
+  ),
+} as const
+
+export const USAGE = {
+  num: '07',
+  label: b('Usage', '使用'),
+  title: b('Used, not just downloaded.', '不只是被下载。'),
+  lead: b(
+    'RoboCOIN is used well beyond its download totals. Vision-language-action policies are pre-trained or fine-tuned on it, world-action models learn how an action changes the scene, world models learn the physical world from its trajectories, and benchmarks score bimanual manipulation against it. The work comes from model teams, robot makers and university labs alike — the clearest sign that one corpus can serve several research directions at once.',
+    'RoboCOIN 的用途远不止下载量。VLA 策略在它上面做预训练或微调，世界动作模型（WAM）从中学到动作如何改变场景，世界模型从它的轨迹里学习物理世界，评测基准则用它衡量双臂操作。使用方既有大模型团队，也有机器人厂商和高校实验室——我们认为，一个语料库能同时支撑多个研究方向，本身就是最直接的证明。',
   ),
 } as const
 
@@ -617,7 +633,7 @@ export const INSTITUTIONS: Institution[] = [
 /* ----------------------------------------------------------------- release */
 
 export const RELEASE = {
-  num: '07',
+  num: '08',
   label: b('Release & cite', '发布与引用'),
   title: b('Open, with the data and the tools.', '开源，连同数据与工具。'),
   lead: b(

@@ -20,7 +20,6 @@ interface HoverItem {
   group: Bi
   label: Bi
   pct: number
-  value: number
   color: string
 }
 const hovered = ref<HoverItem | null>(null)
@@ -43,10 +42,9 @@ const groups = computed(() =>
 )
 const pct = (n: number) => `${n.toFixed(1)}%`
 const height = (n: number) => `${Math.max(1, (n / Y_MAX) * 100)}%`
-const nf = new Intl.NumberFormat('en-US')
 
 function pick(g: (typeof groups.value)[number], item: (typeof g.items)[number]) {
-  hovered.value = { group: g.label, label: item.label, pct: item.pct, value: item.value, color: item.color }
+  hovered.value = { group: g.label, label: item.label, pct: item.pct, color: item.color }
 }
 </script>
 
@@ -72,7 +70,7 @@ function pick(g: (typeof groups.value)[number], item: (typeof g.items)[number]) 
           <div class="ribbon-readout" aria-live="polite">
             <template v-if="hovered">
               <span class="ro-name">{{ t(hovered.label) }}</span>
-              <span class="ro-value">{{ pct(hovered.pct) }} · {{ nf.format(hovered.value) }} {{ t({ en: 'tags', zh: '次标签' }) }}</span>
+              <span class="ro-value">{{ pct(hovered.pct) }}</span>
             </template>
             <template v-else>
               <span class="ro-idle">{{ t({ en: 'Hover, tap or tab through a bar to read its scene.', zh: '悬停、点击或用 Tab 遍历柱体，查看场景数据。' }) }}</span>

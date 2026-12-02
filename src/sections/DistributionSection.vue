@@ -38,7 +38,7 @@ const { t } = useI18n()
 
           <section id="distribution-scenes" class="dp dp--scenes" aria-labelledby="dp-scenes">
             <SubsectionHead id="dp-scenes" num="02.b" :label="{ en: 'Scene distribution', zh: '场景分布' }"
-              :lead="{ en: '111,143 scene tags across 16 scene classes, grouped into residential, commercial and working environments. The ribbon gives each scene’s share of the annotated corpus.', zh: '来自 16 个场景类别的 111,143 个场景标签，按住宅、商业与工作环境分组。色带给出各场景在标注语料中的占比。' }" />
+              :lead="{ en: 'Sixteen scene classes, grouped into residential, commercial and working environments. The ribbon gives each scene’s share of the corpus.', zh: '16 个场景类别，按住宅、商业与工作环境分组。色带给出各场景在语料库中的占比。' }" />
             <SceneRibbon />
           </section>
 
@@ -46,7 +46,7 @@ const { t } = useI18n()
 
         <p class="fig__note">
           <b>{{ t({ en: 'Reading the figure.', zh: '读图。' }) }}</b>
-          {{ t({ en: 'Panels (a) and (b) are parts of a whole: the rings and the ribbon both sum to 100%. Scene shares are computed from 111,143 scene tags. The action and object vocabularies are unpacked in the task taxonomy below.', zh: '图 (a) 与 (b) 表示整体构成：圆环与色带都合计为 100%。场景占比按 111,143 个场景标签计算；动作与物体词表在下面的任务分类中展开。' }) }}
+          {{ t({ en: 'Panels (a) and (b) are parts of a whole: the rings and the ribbon both sum to 100%. The action and object vocabularies are unpacked in the task taxonomy below.', zh: '图 (a) 与 (b) 表示整体构成：圆环与色带都合计为 100%。动作与物体词表在下面的任务分类中展开。' }) }}
         </p>
       </figure>
 

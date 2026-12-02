@@ -25,7 +25,7 @@ const rows = [
             <component :is="inst.href ? 'a' : 'div'" class="wall__link" :href="inst.href || undefined"
               :target="inst.href ? '_blank' : undefined" :rel="inst.href ? 'noopener noreferrer' : undefined">
               <span class="wall__logo"><img :src="inst.logo" :alt="inst.name.en" loading="lazy" decoding="async" /></span>
-              <span class="wall__name">{{ t(inst.name) }}</span>
+              <span v-if="row.kind !== 'host'" class="wall__name">{{ t(inst.name) }}</span>
             </component>
           </li>
         </ul>
@@ -34,6 +34,7 @@ const rows = [
       <p class="wall__note">
         {{ t({ en: 'Institutions are grouped as host, academic partners and industry partners.', zh: '机构按主办方、学术合作方与产业合作方分组列出。' }) }}
       </p>
+
     </div>
   </section>
 </template>
@@ -41,9 +42,9 @@ const rows = [
 <style scoped>
 .wall { display: flex; flex-direction: column; gap: clamp(1.5rem, 1.2rem + 1.2vw, 2.4rem); }
 .wall__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); align-items: start; gap: clamp(1rem, 0.8rem + 1vw, 2rem); }
-.wall__row--host { grid-template-columns: minmax(0, 1fr); max-width: 22rem; margin: 0 auto; padding-bottom: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem); border-bottom: 1px solid var(--line); }
+.wall__row--host { grid-template-columns: minmax(0, 1fr); max-width: 22rem; margin: 0 auto; }
 .wall__row--host + .wall__row { margin-top: 0.3rem; }
-.wall__row--academic + .wall__row--industry { margin-top: 0.45rem; padding-top: clamp(1.3rem, 1rem + 1vw, 2rem); border-top: 1px solid var(--line); }
+.wall__row--academic + .wall__row--industry { }
 .wall__item { min-width: 0; }
 .wall__link { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; text-decoration: none; }
 .wall__link:hover { text-decoration: none; }
@@ -52,7 +53,6 @@ const rows = [
 .wall__link:hover .wall__logo img { opacity: 1; transform: translateY(-2px); }
 .wall__row--host .wall__logo { height: 4.1rem; }
 .wall__row--host .wall__logo img { max-height: 3.4rem; max-width: 12rem; }
-.wall__row--host .wall__name { display: block; font-size: 0.72rem; color: var(--ink-soft); }
 .wall__row--academic .wall__logo { height: 6.2rem; }
 .wall__row--academic .wall__logo img { max-height: 5.6rem; max-width: 13rem; }
 .wall__row--industry .wall__logo { height: 2.9rem; }

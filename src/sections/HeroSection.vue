@@ -2,7 +2,6 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { COVER, SITE } from '@/content'
 import { useI18n } from '@/composables/useI18n'
-
 const { t } = useI18n()
 
 const FILM = { src: 'media/hero/overview.mp4', poster: 'media/hero/poster.webp' }
@@ -153,6 +152,12 @@ const ACTIONS = COVER.actions
         </div>
       </div>
 
+      <a class="cover__news" href="#usage">
+        <span class="cover__news-tag">{{ t({ en: 'News', zh: '动态' }) }}</span>
+        <span class="cover__news-body">{{ t({ en: 'RoboCOIN has passed 100M downloads; 80+ works across VLA, WAM, world models and benchmarks train on or evaluate it.', zh: 'RoboCOIN 下载量突破 1 亿次，已有 80 多项工作直接用它训练或评测，覆盖 VLA、WAM、世界模型与评测基准。' }) }}</span>
+        <span class="cover__news-more" aria-hidden="true">{{ t({ en: 'See usage', zh: '查看使用情况' }) }}<i>↗</i></span>
+      </a>
+
       <div class="cover__actions">
         <a v-for="action in ACTIONS" :key="action.id" class="cover__act" :class="{ 'cover__act--primary': action.primary }"
           :href="action.href" target="_blank" rel="noopener noreferrer">
@@ -245,6 +250,22 @@ const ACTIONS = COVER.actions
 .strip__unit { font-size: 0.52em; color: var(--ink-soft); margin-left: 0.06em; }
 .strip__label { margin: 0; font-size: var(--fs-small); color: var(--ink-body); }
 .strip__sub { margin: 0.12rem 0 0; font-size: var(--fs-micro); color: var(--ink-mute); }
+
+.cover__news { display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem 1rem; margin: 1.1rem 0 0; padding: 1rem 1.6rem; border: 2px solid var(--c-accent); border-radius: 999px; background: var(--paper); box-shadow: 0 18px 40px -30px rgba(20, 32, 43, 0.45); color: var(--ink); text-decoration: none; transition: box-shadow var(--dur-2) var(--ease), transform var(--dur-2) var(--ease); }
+.cover__news:hover { box-shadow: 0 24px 48px -28px rgba(20, 32, 43, 0.5); text-decoration: none; transform: translateY(-1px); }
+.cover__news-tag { flex: none; padding: 0.2rem 0.55rem 0.18rem; border-radius: 999px; background: var(--c-accent); color: var(--paper); font-family: var(--ff-mono); font-size: var(--fs-mark); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+.cover__news-body { flex: 1; min-width: 0; font-size: var(--fs-body); font-weight: 500; line-height: 1.5; color: var(--ink); }
+.cover__news-more { display: inline-flex; align-items: baseline; gap: 0.3rem; flex: none; font-family: var(--ff-mono); font-size: var(--fs-tick); letter-spacing: 0.02em; color: var(--c-accent); }
+.cover__news-more i { font-style: normal; transition: transform var(--dur-1) var(--ease); }
+.cover__news:hover .cover__news-more i { transform: translate(2px, -2px); }
+
+:global(html[data-theme='dark'] .cover__news) { background: #101b25; }
+
+@media (max-width: 720px) {
+  .cover__news { border-radius: 18px; flex-wrap: wrap; gap: 0.5rem 0.6rem; padding: 0.9rem 1.05rem; }
+  .cover__news-body { order: 2; flex-basis: 100%; font-size: var(--fs-small); }
+  .cover__news-more { order: 3; margin-left: auto; }
+}
 
 .cover__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.65rem 1.9rem; padding: 1.3rem 0 1.5rem; }
 .cover__act { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ink-body); font-size: var(--fs-small); font-weight: 550; text-decoration: none; transition: color var(--dur) var(--ease); }

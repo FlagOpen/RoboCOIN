@@ -29,11 +29,13 @@ const { t } = useI18n()
 :global(#comparison .sec-head__title),
 :global(#framework .sec-head__title),
 :global(#community .sec-head__title),
+:global(#usage .sec-head__title),
 :global(#release .sec-head__title),
 :global(#pyramid .sec-head__lead),
 :global(#comparison .sec-head__lead),
 :global(#framework .sec-head__lead),
 :global(#community .sec-head__lead),
+:global(#usage .sec-head__lead),
 :global(#release .sec-head__lead) {
   max-width: none;
 }

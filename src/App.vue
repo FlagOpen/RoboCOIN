@@ -10,6 +10,7 @@ import PyramidSection from '@/sections/PyramidSection.vue'
 import ComparisonSection from '@/sections/ComparisonSection.vue'
 import FrameworkSection from '@/sections/FrameworkSection.vue'
 import CommunitySection from '@/sections/CommunitySection.vue'
+import UsageSection from '@/sections/UsageSection.vue'
 import ReleaseSection from '@/sections/ReleaseSection.vue'
 import AbstractSection from '@/sections/AbstractSection.vue'
 import MotivationSection from '@/sections/MotivationSection.vue'
@@ -44,6 +45,7 @@ onMounted(async () => {
     <ComparisonSection />
     <FrameworkSection />
     <CommunitySection />
+    <UsageSection />
     <ReleaseSection />
   </main>
 

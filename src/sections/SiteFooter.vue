@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FOOTER, LINKS, SITE } from '@/content'
+import { FOOTER, LINKS } from '@/content'
 import { useI18n } from '@/composables/useI18n'
 
 const { t } = useI18n()
@@ -18,8 +18,6 @@ const links = [
 <template>
   <footer class="foot">
     <div class="shell foot__inner">
-      <p class="foot__brand">{{ SITE.name }}</p>
-
       <div class="foot__cols">
         <section class="foot__col">
           <h3 class="foot__h">{{ t({ en: 'License', zh: '许可' }) }}</h3>
@@ -68,8 +66,6 @@ const links = [
 <style scoped>
 .foot { border-top: 1px solid var(--line); background: var(--paper); padding-block: clamp(2.25rem, 1.8rem + 2.4vw, 3.6rem) 1.5rem; }
 .foot__inner { display: grid; gap: clamp(1.5rem, 1.2rem + 1.4vw, 2.2rem); }
-.foot__brand { margin: 0 0 clamp(1.6rem, 1.3rem + 1.4vw, 2.6rem); font-family: var(--ff-display); font-size: 1.28rem; font-weight: 620; letter-spacing: -0.025em; color: var(--ink); }
-
 .foot__cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.15fr) minmax(0, 0.95fr); gap: clamp(1.5rem, 1rem + 2.4vw, 3.6rem); }
 .foot__h { margin: 0 0 0.8rem; font-family: var(--ff-mono); font-size: var(--fs-tick); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); }
 .foot__p { margin: 0 0 0.55rem; font-size: var(--fs-small); line-height: 1.7; color: var(--ink-soft); }

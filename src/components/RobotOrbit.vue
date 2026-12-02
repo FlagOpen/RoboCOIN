@@ -11,7 +11,7 @@ const COLORS = {
   dual: '#3a63d8',
   half: '#d94f3d',
   humanoid: '#1e9e7e',
-  gripper: '#2f9b8e',
+  gripper: '#7a4fc9',
   dexterous: '#c9822a',
 }
 const LIGHT = {
@@ -64,6 +64,15 @@ const robots = computed(() => {
     }),
   )
 })
+// Captions hang off the top or bottom edge of the render (`.bot__img` is 96px
+// tall) and live in their own layer, so a neighbouring body can never cover them.
+const BOT_HALF = 48
+const labelPos = (p: { x: number; y: number }) => ({
+  left: `${p.x}%`,
+  top: p.y < 50
+    ? `calc(${p.y}% - ${BOT_HALF}px - 0.18rem)`
+    : `calc(${p.y}% + ${BOT_HALF}px + 0.18rem)`,
+})
 const petals = computed(() =>
   robots.value.map((p) => {
     const a0 = ((p.angle - SLOT / 2) * Math.PI) / 180
@@ -106,16 +115,6 @@ const endCount = computed(() => ({
   dexterous: PLATFORMS.filter((p) => p.dexterous).length,
 }))
 
-const inner = computed(() => {
-  let off = 0
-  return groups.value.map((g) => {
-    const pct = (g.members.length / PLATFORMS.length) * 100
-    const seg = { ...g, pct, trajPct: g.pct, start: off }
-    off += pct
-    return seg
-  })
-})
-
 const platformShare = computed(() => {
   const n = endCount.value.gripper + endCount.value.dexterous
   return {
@@ -123,15 +122,31 @@ const platformShare = computed(() => {
     dexterous: (endCount.value.dexterous / n) * 100,
   }
 })
-const middleLabels = computed(() =>
-  [
-    { key: 'gripper', count: endCount.value.gripper, pct: platformShare.value.gripper, angle: 18 },
-    { key: 'dexterous', count: endCount.value.dexterous, pct: platformShare.value.dexterous, angle: 198 },
-  ].map((l) => {
-    const a = (l.angle * Math.PI) / 180
-    return { ...l, x: Math.cos(a) * 96, y: Math.sin(a) * 96 }
-  }),
-)
+
+// The rings are cut on the same 15 platform slots as the rose — a segment spans
+// exactly the bodies it names, never a share of the circle. Inner ring: end
+// effector, merged across body classes. Middle ring: body class. The printed
+// figures stay shares (trajectories for bodies, platforms for hands).
+const bodySegs = computed(() => {
+  let off = 0
+  return groups.value.map((g) => {
+    const pct = (g.members.length / PLATFORMS.length) * 100
+    const seg = { ...g, pct, share: g.pct, start: off }
+    off += pct
+    return seg
+  })
+})
+const endSegs = computed(() => {
+  const slotPct = 100 / PLATFORMS.length
+  const segs: { key: string; pct: number; color: string }[] = []
+  for (const p of robots.value) {
+    const key = p.dexterous ? 'dexterous' : 'gripper'
+    const last = segs[segs.length - 1]
+    if (last && last.key === key) last.pct += slotPct
+    else segs.push({ key, pct: slotPct, color: COLORS[key] })
+  }
+  return segs
+})
 
 const R_IN = 60
 const R_OUT = 96
@@ -144,26 +159,25 @@ function ring(r: number, segs: { pct: number }[]) {
     return item
   })
 }
-const innerArcs = computed(() => ring(R_IN, inner.value))
-const outer = computed(() => {
-  const segs: { key: string; pct: number; color: string }[] = []
-  for (const g of groups.value) {
-    const n = g.members.length
-    const grips = g.members.filter((p) => !p.dexterous).length
-    const dex = n - grips
-    if (grips) segs.push({ key: `${g.id}-grip`, pct: (grips / PLATFORMS.length) * 100, color: COLORS.gripper })
-    if (dex) segs.push({ key: `${g.id}-dex`, pct: (dex / PLATFORMS.length) * 100, color: COLORS.dexterous })
-  }
-  return segs
-})
-const outerArcs = computed(() => ring(R_OUT, outer.value))
-const innerLabels = computed(() => {
+const bodyArcs = computed(() => ring(R_OUT, bodySegs.value))
+const endArcs = computed(() => ring(R_IN, endSegs.value))
+
+const bodyLabels = computed(() => {
   let off = 0
-  return inner.value.map((g) => {
+  return bodySegs.value.map((g) => {
     const mid = (off + g.pct / 2) * 3.6 - 90
     off += g.pct
     const a = (mid * Math.PI) / 180
-    return { ...g, x: Math.cos(a) * R_IN, y: Math.sin(a) * R_IN }
+    return { ...g, x: Math.cos(a) * R_OUT, y: Math.sin(a) * R_OUT }
+  })
+})
+const endLabels = computed(() => {
+  let off = 0
+  return endSegs.value.map((s) => {
+    const mid = (off + s.pct / 2) * 3.6 - 90
+    off += s.pct
+    const a = (mid * Math.PI) / 180
+    return { ...s, x: Math.cos(a) * R_IN, y: Math.sin(a) * R_IN }
   })
 })
 const pctFmt = (n: number) => `${n.toFixed(1)}%`
@@ -193,32 +207,35 @@ const pctFmt = (n: number) => `${n.toFixed(1)}%`
           <div class="bot__float">
             <img class="bot__img" :src="p.image" :alt="p.name" loading="lazy" />
           </div>
-          <span class="bot__name" :class="{ 'bot__name--above': p.y < 50 }">{{ p.name }}</span>
+        </div>
+        <!-- Captions sit in their own layer so an adjacent render can never cover them. -->
+        <div class="bot-labels" aria-hidden="true">
+          <span v-for="p in robots" :key="`label-${p.id}`" class="bot__name"
+            :class="{ 'bot__name--above': p.y < 50, 'is-active': hoveredId === p.id }"
+            :style="labelPos(p)">{{ p.name }}</span>
         </div>
       </div>
 
       <div class="orbit__donut">
-        <svg viewBox="-130 -130 260 260" role="img" :aria-label="t({ en: 'Platform count by robot type; platform share by end effector', zh: '机器人类型按平台数量；末端执行器按平台数量占比' })">
+        <svg viewBox="-130 -130 260 260" role="img" :aria-label="t({ en: 'End-effector ring and body-class ring, cut on the same platform slots as the rose', zh: '末端执行器环与本体类型环，均按玫瑰图相同的平台扇区划分' })">
           <circle r="114" fill="var(--paper)" />
           <g class="arcs--outer">
-            <circle v-for="(s, i) in outer" :key="s.key" class="arc arc--outer" r="96" fill="none" :stroke="s.color" stroke-width="34"
-              :stroke-dasharray="outerArcs[i].dasharray"
-              :stroke-dashoffset="outerArcs[i].dashoffset"
+            <circle v-for="(s, i) in bodySegs" :key="s.id" class="arc arc--outer" r="96" fill="none" :stroke="s.color" stroke-width="34"
+              :stroke-dasharray="bodyArcs[i].dasharray"
+              :stroke-dashoffset="bodyArcs[i].dashoffset"
               :style="{ strokeWidth: shown ? 34 : 0, transitionDelay: `${180 + i * 90}ms` }"
               transform="rotate(-90)" />
           </g>
-          <circle v-for="(s, i) in inner" :key="s.id" class="arc arc--inner" r="60" fill="none" :stroke="s.color" stroke-width="36"
-            :stroke-dasharray="innerArcs[i].dasharray"
-            :stroke-dashoffset="innerArcs[i].dashoffset"
+          <circle v-for="(s, i) in endSegs" :key="`${s.key}-${i}`" class="arc arc--inner" r="60" fill="none" :stroke="s.color" stroke-width="36"
+            :stroke-dasharray="endArcs[i].dasharray"
+            :stroke-dashoffset="endArcs[i].dashoffset"
             :style="{ strokeWidth: shown ? 36 : 0, transitionDelay: `${i * 110}ms` }"
             transform="rotate(-90)" />
-          <g v-for="l in middleLabels" :key="`mid-${l.key}`" class="donut__midlabel">
-            <text :x="l.x" :y="l.y - 5" text-anchor="middle" class="donut__mid">{{ l.count }}</text>
-            <text :x="l.x" :y="l.y + 5" text-anchor="middle" class="donut__midpct">{{ pctFmt(l.pct) }}</text>
+          <g v-for="l in bodyLabels" :key="`body-${l.id}`">
+            <text :x="l.x" :y="l.y" text-anchor="middle" class="ring-pct">{{ pctFmt(l.share) }}</text>
           </g>
-          <g v-for="l in innerLabels" :key="l.id" class="donut__innlabel">
-            <text :x="l.x" :y="l.y - 5" text-anchor="middle" class="donut__pct">{{ l.members.length }}</text>
-            <text :x="l.x" :y="l.y + 5" text-anchor="middle" class="donut__share">{{ pctFmt(l.trajPct) }}</text>
+          <g v-for="(l, i) in endLabels" :key="`end-${l.key}-${i}`">
+            <text :x="l.x" :y="l.y" text-anchor="middle" class="ring-pct ring-pct--inner">{{ pctFmt(l.pct) }}</text>
           </g>
         </svg>
         <Transition name="swap" mode="out-in">
@@ -236,19 +253,19 @@ const pctFmt = (n: number) => `${n.toFixed(1)}%`
 
       <div class="orbit__legend orbit__legend--inner">
         <span v-for="g in groups" :key="`inner-${g.id}`">
-          <i :style="{ background: g.color }"></i>{{ t(g.label) }}<b>{{ g.members.length }}</b><em>{{ pctFmt(g.pct) }}</em>
+          <i :style="{ background: g.color }"></i>{{ t(g.label) }}<em>{{ pctFmt(g.pct) }}</em>
         </span>
       </div>
       <div class="orbit__legend">
-        <span><i :style="{ background: COLORS.gripper }"></i>{{ t({ en: 'Gripper', zh: '夹爪' }) }}<b>{{ endCount.gripper }}</b><em>{{ pctFmt(platformShare.gripper) }}</em></span>
-        <span><i :style="{ background: COLORS.dexterous }"></i>{{ t({ en: 'Dexterous hand', zh: '灵巧手' }) }}<b>{{ endCount.dexterous }}</b><em>{{ pctFmt(platformShare.dexterous) }}</em></span>
+        <span><i :style="{ background: COLORS.gripper }"></i>{{ t({ en: 'Gripper', zh: '夹爪' }) }}<em>{{ pctFmt(platformShare.gripper) }}</em></span>
+        <span><i :style="{ background: COLORS.dexterous }"></i>{{ t({ en: 'Dexterous hand', zh: '灵巧手' }) }}<em>{{ pctFmt(platformShare.dexterous) }}</em></span>
       </div>
     </div>
 
     <aside class="orbit__side">
       <div class="orbit__key">
       <div v-for="g in groups" :key="g.id" class="keygroup" :class="{ 'keygroup--wide': g.id === 'half' }">
-        <p class="keygroup__head"><i :style="{ background: g.color }"></i>{{ t(g.label) }}<b>{{ g.members.length }}</b><em>{{ pctFmt(g.pct) }}</em></p>
+        <p class="keygroup__head"><i :style="{ background: g.color }"></i>{{ t(g.label) }}<em>{{ pctFmt(g.pct) }}</em></p>
         <ul>
           <li v-for="p in g.members" :key="p.id">
             <button type="button" :class="{ 'is-on': hoveredId === p.id }"
@@ -263,12 +280,12 @@ const pctFmt = (n: number) => `${n.toFixed(1)}%`
       </div>
     </div>
     </aside>
-    <p class="orbit__caption">{{ t({ en: 'Outer rose: one petal per platform, radius = trajectory share; bodies orbit over the rose. Center: platforms. Middle ring: end effectors. Inner ring: platform count · trajectory share.', zh: '外圈玫瑰图每瓣对应一个平台，半径表示轨迹占比，本体环绕在玫瑰图上；中心为平台总数；中圈为末端执行器；内圈为平台数·轨迹占比。' }) }}</p>
+    <p class="orbit__caption">{{ t({ en: 'Outer rose: one petal per platform, radius = trajectory share; bodies orbit over the rose. Center: platform total. Inner ring: end effector; middle ring: body class. All three follow the same platform slots, so an arc spans exactly the bodies it names — body figures are trajectory shares, hand figures platform shares.', zh: '外圈玫瑰图每瓣对应一个平台，半径表示轨迹占比，本体环绕在玫瑰图上；中心为平台总数；内圈为末端执行器，中圈为本体类型；三层共用同样的平台扇区，每段弧正好对应它所指的本体——本体环标注轨迹占比，末端执行器环标注平台占比。' }) }}</p>
   </div>
 </template>
 
 <style scoped>
-.orbit { position: relative; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.65fr); gap: clamp(1.1rem, 0.9rem + 1vw, 1.5rem); align-items: stretch; }
+.orbit { --ring-alpha: 0.86; position: relative; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.65fr); gap: clamp(1.1rem, 0.9rem + 1vw, 1.5rem); align-items: stretch; }
 .orbit__hero { position: relative; width: min(100%, 600px); aspect-ratio: 1; margin: 0 auto; }
 .orbit__stage { position: absolute; inset: 0; }
 .orbit__rose { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -281,12 +298,12 @@ const pctFmt = (n: number) => `${n.toFixed(1)}%`
 
 .orbit__donut { position: absolute; left: 50%; top: 50%; width: min(290px, 49%); transform: translate(-50%, -50%); }
 .orbit__donut svg { display: block; width: 100%; height: auto; overflow: visible; }
-.arc { transition: stroke-width 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity .5s ease; }
+.arc { opacity: var(--ring-alpha); transition: stroke-width 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity .5s ease; }
 .arcs--outer { opacity: 1; }
 
-.donut__pct, .donut__mid { dominant-baseline: middle; fill: #fff; font-family: var(--ff-mono); font-size: 18px; letter-spacing: 0.01em; opacity: 0; transition: opacity .6s ease .9s; }
-.donut__share, .donut__midpct { dominant-baseline: middle; fill: #fff; font-family: var(--ff-mono); font-size: 10.5px; letter-spacing: 0.01em; opacity: 0; transition: opacity .6s ease 1s; }
-.orbit.is-in .donut__pct, .orbit.is-in .donut__mid, .orbit.is-in .donut__share, .orbit.is-in .donut__midpct { opacity: .94; }
+.ring-pct { dominant-baseline: middle; fill: #fff; font-family: var(--ff-mono); font-size: 13px; letter-spacing: 0.01em; paint-order: stroke; stroke: rgba(16, 26, 36, 0.5); stroke-width: 0.55px; opacity: 0; transition: opacity .6s ease .9s; }
+.ring-pct--inner { font-size: 12px; }
+.orbit.is-in .ring-pct { opacity: .94; }
 .donut__center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 20%; pointer-events: none; }
 .dc-big { font-family: var(--ff-display); font-size: 46px; line-height: 0.9; letter-spacing: -0.045em; color: var(--ink); }
 .dc-small { margin-top: 0.35rem; font-family: var(--ff-mono); font-size: 7px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }
@@ -309,23 +326,25 @@ const pctFmt = (n: number) => `${n.toFixed(1)}%`
 .bot__halo { position: absolute; left: 50%; top: 50%; width: 100px; height: 100px; transform: translate(-50%, -50%) scale(.75); border-radius: 50%; background: color-mix(in srgb, var(--cat) 15%, transparent); opacity: 0; transition: opacity .25s ease, transform .25s var(--ease-out); }
 .bot.is-active .bot__halo, .bot:hover .bot__halo { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .bot:focus-visible { outline: var(--focus); outline-offset: 4px; border-radius: 4px; }
-.bot__name { position: absolute; left: 50%; top: calc(100% + 0.18rem); transform: translateX(-50%); width: max-content; max-width: none; padding: 0.12rem 0.3rem; border-radius: 2px; background: color-mix(in srgb, var(--paper) 84%, transparent); color: var(--ink-soft); font-size: 0.6rem; line-height: 1.15; text-align: center; white-space: nowrap; pointer-events: none; box-shadow: 0 1px 2px rgba(20, 32, 43, 0.08); }
-.bot__name--above { top: auto; bottom: calc(100% + 0.18rem); }
+.bot-labels { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .45s ease .35s; }
+.orbit.is-in .bot-labels { opacity: 1; }
+.bot__name { position: absolute; transform: translateX(-50%); width: max-content; max-width: none; padding: 0.12rem 0.3rem; border-radius: 2px; background: color-mix(in srgb, var(--paper) 84%, transparent); color: var(--ink-soft); font-size: 0.6rem; line-height: 1.15; text-align: center; white-space: nowrap; pointer-events: none; box-shadow: 0 1px 2px rgba(20, 32, 43, 0.08); transition: opacity .2s ease, filter .2s ease; }
+.bot__name--above { transform: translate(-50%, -100%); }
+.orbit[data-hovered='true'] .bot__name:not(.is-active) { opacity: 0.22; filter: saturate(0.4); }
 .rose-labels { pointer-events: none; }
 .rose-label { fill: #fff; stroke: rgba(20, 32, 43, 0.62); stroke-width: 0.32px; paint-order: stroke; font-family: var(--ff-mono); font-size: 2.4px; font-weight: 600; letter-spacing: 0.01em; text-anchor: middle; dominant-baseline: middle; }
 
 .orbit__legend { position: absolute; right: 0; bottom: 0; z-index: 6; display: flex; flex-direction: column; gap: 0.2rem; padding: 0.45rem 0.55rem; border-radius: 6px; background: color-mix(in srgb, var(--paper) 90%, transparent); box-shadow: 0 1px 2px rgba(20, 32, 43, 0.08); font-size: var(--fs-micro); color: var(--ink-soft); }
 .orbit__legend span { display: flex; align-items: baseline; gap: 0.35rem; white-space: nowrap; }
-.orbit__legend i { width: 7px; height: 7px; border-radius: 1px; align-self: center; }
+.orbit__legend i { width: 7px; height: 7px; border-radius: 1px; align-self: center; opacity: var(--ring-alpha); }
 .orbit__legend--inner { left: 0; right: auto; }
-.orbit__legend b { font-family: var(--ff-mono); font-weight: 400; color: var(--ink-mute); }
 .orbit__legend em { margin-left: 0.15rem; font-style: normal; font-family: var(--ff-mono); font-size: var(--fs-mark); color: var(--ink-mute); }
 .orbit__caption { grid-column: 1 / -1; margin: 0.1rem 0 0; padding-top: 0.55rem; border-top: 1px solid var(--line); font-size: var(--fs-mark); line-height: 1.55; color: var(--ink-mute); }
 .orbit__side { min-width: 0; display: flex; flex-direction: column; }
 .orbit__key { display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 0.45rem; padding-top: 0; border-top: 0; }
 .keygroup { min-width: 0; }
 .keygroup__head { display: flex; align-items: baseline; gap: 0.35rem; margin: 0 0 0.2rem; padding-bottom: 0.2rem; border-bottom: 1px solid var(--line); font-family: var(--ff-mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
-.keygroup__head i { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+.keygroup__head i { width: 6px; height: 6px; border-radius: 50%; flex: none; opacity: var(--ring-alpha); }
 .keygroup__head b { font-weight: 400; color: var(--ink-mute); }
 .keygroup__head em { margin-left: auto; font-style: normal; color: var(--ink-mute); }
 .keygroup ul { list-style: none; margin: 0; padding: 0; }
@@ -349,7 +368,7 @@ const pctFmt = (n: number) => `${n.toFixed(1)}%`
   .orbit__side { max-width: 720px; margin: 0 auto; width: 100%; }
 }
 @media (max-width: 860px) {
-  .orbit__hero { height: auto; }
+  .orbit__hero { height: auto; aspect-ratio: auto; }
   .orbit__stage { display: none; }
   .orbit__legend { display: none; }
   .orbit__donut { position: relative; left: auto; top: auto; width: 200px; margin: 0 auto 0.6rem; transform: none; }
@@ -364,6 +383,6 @@ const pctFmt = (n: number) => `${n.toFixed(1)}%`
 }
 @media (prefers-reduced-motion: reduce) {
   .orbit__glow, .bot__float { animation: none; }
-  .arc, .bot, .donut__pct { transition: none; }
+  .arc, .bot, .ring-pct { transition: none; }
 }
 </style>

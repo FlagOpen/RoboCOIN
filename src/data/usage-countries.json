@@ -1,0 +1,118 @@
+{
+  "generatedAt": "2026-12-02T11:38:01.028Z",
+  "papersWithAffiliations": 135,
+  "items": [
+    {
+      "code": "CN",
+      "name": "中国",
+      "papers": 121,
+      "mentions": 348,
+      "units": 174
+    },
+    {
+      "code": "HK",
+      "name": "中国香港",
+      "papers": 25,
+      "mentions": 33,
+      "units": 10
+    },
+    {
+      "code": "US",
+      "name": "美国",
+      "papers": 15,
+      "mentions": 20,
+      "units": 15
+    },
+    {
+      "code": "KR",
+      "name": "韩国",
+      "papers": 5,
+      "mentions": 7,
+      "units": 5
+    },
+    {
+      "code": "AU",
+      "name": "澳大利亚",
+      "papers": 4,
+      "mentions": 4,
+      "units": 3
+    },
+    {
+      "code": "SG",
+      "name": "新加坡",
+      "papers": 4,
+      "mentions": 4,
+      "units": 2
+    },
+    {
+      "code": "DE",
+      "name": "德国",
+      "papers": 3,
+      "mentions": 3,
+      "units": 2
+    },
+    {
+      "code": "GB",
+      "name": "英国",
+      "papers": 3,
+      "mentions": 3,
+      "units": 3
+    },
+    {
+      "code": "MO",
+      "name": "中国澳门",
+      "papers": 3,
+      "mentions": 3,
+      "units": 1
+    },
+    {
+      "code": "FR",
+      "name": "法国",
+      "papers": 2,
+      "mentions": 5,
+      "units": 4
+    },
+    {
+      "code": "AE",
+      "name": "阿联酋",
+      "papers": 2,
+      "mentions": 2,
+      "units": 1
+    },
+    {
+      "code": "CA",
+      "name": "加拿大",
+      "papers": 2,
+      "mentions": 2,
+      "units": 2
+    },
+    {
+      "code": "ZZ",
+      "name": "未知",
+      "papers": 1,
+      "mentions": 2,
+      "units": 2
+    },
+    {
+      "code": "CH",
+      "name": "瑞士",
+      "papers": 1,
+      "mentions": 1,
+      "units": 1
+    },
+    {
+      "code": "RU",
+      "name": "俄罗斯",
+      "papers": 1,
+      "mentions": 1,
+      "units": 1
+    },
+    {
+      "code": "SA",
+      "name": "沙特阿拉伯",
+      "papers": 1,
+      "mentions": 1,
+      "units": 1
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 name: Build and deploy site
 
+# 推送到 homepage 就构建并发布到 gh-pages。
+# 定时任务（daily-stats.yml，在 main 上）也用同一个 concurrency group，
+# 两边不会同时写 gh-pages。
+
 on:
   push:
     branches: [homepage]
@@ -15,6 +19,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -22,7 +27,7 @@ jobs:
         with:
           node-version: 22
 
-      # 仓库还没有 lockfile，先不用 npm ci
+      # 仓库还没有 lockfile，暂时不能用 npm ci
       - name: Install dependencies
         run: npm install --no-audit --no-fund --no-package-lock
 

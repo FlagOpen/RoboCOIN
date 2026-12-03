@@ -1,0 +1,80 @@
+name: Refresh usage stats
+
+# 每天拉取统计接口，把快照提交回 homepage，然后构建并发布 gh-pages。
+# GitHub 只对默认分支触发 schedule，所以这份放在 main；它自己 checkout homepage。
+
+on:
+  schedule:
+    - cron: '17 1 * * *'   # 09:17 Asia/Shanghai
+    - cron: '17 7 * * *'   # 15:17，给第一次失败的情况补一次
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+env:
+  SITE_BRANCH: homepage
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout site branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SITE_BRANCH }}
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund --no-package-lock
+
+      - name: Refresh snapshots
+        run: |
+          for attempt in 1 2 3; do
+            if npm run downloads:sync; then exit 0; fi
+            echo "attempt ${attempt} failed, retrying in 30s"
+            sleep 30
+          done
+          echo "stats API unreachable; keeping the previous snapshot"
+          exit 1
+
+      - name: Commit refreshed snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- src/data/downloads.json src/data/usage-countries.json; then
+            echo "Snapshots unchanged."
+          else
+            git add src/data/downloads.json src/data/usage-countries.json
+            git commit -m "chore: sync usage stats"
+            git push origin "HEAD:${SITE_BRANCH}"
+          fi
+
+      - name: Build
+        run: npm run build
+
+      - name: Publish gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TMP="$(mktemp -d)"
+          cp -R dist/. "$TMP/"
+          touch "$TMP/.nojekyll"
+          cd "$TMP"
+          git init -q -b gh-pages
+          git add -A -f
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "deploy: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push -f origin gh-pages

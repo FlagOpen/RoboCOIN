@@ -130,6 +130,10 @@
   --gap-sm: clamp(0.55rem, 0.45rem + 0.4vw, 0.9rem);
   --section-y: clamp(2.1rem, 1.6rem + 2.2vw, 3.6rem);
   --nav-h: 56px;
+  /* The masthead's second line, where the family menu moves on phones. Zero
+     while the bar still fits on one line; body padding and anchor offsets add
+     it to --nav-h so the document stays clear of the bar at every width. */
+  --nav-row2: 0px;
 
   /* ---- Radii ---- */
   --r-xs: 3px;
@@ -237,6 +241,12 @@ html[data-theme='dark'] {
 @media (max-width: 1359px) {
   :root {
     --article-w: 1040px;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --nav-row2: 34px;
   }
 }
 

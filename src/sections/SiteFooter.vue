@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { FOOTER, LINKS } from '@/content'
+import { FOOTER, LINKS, UI } from '@/content'
+import { GROUP } from '@/data/group'
 import { useI18n } from '@/composables/useI18n'
 
 const { t } = useI18n()
@@ -53,6 +54,15 @@ const links = [
             {{ t(l.label) }}<span v-if="l.external" aria-hidden="true">↗</span>
           </a>
         </nav>
+
+        <!-- The parent site. Every entry above is a release destination; this
+             one is where the release comes from, so it sits on its own line in
+             the accent ink. -->
+        <p class="foot__parent">
+          <a :href="GROUP.home" target="_blank" rel="noopener noreferrer">
+            {{ t(UI.groupName) }}<span aria-hidden="true">↗</span>
+          </a>
+        </p>
       </div>
 
       <div class="foot__base">
@@ -80,6 +90,18 @@ const links = [
 .foot__nav a { display: inline-flex; align-items: baseline; gap: 0.28em; font-size: var(--fs-small); line-height: 1.5; color: var(--ink-soft); text-decoration: none; white-space: nowrap; }
 .foot__nav a:hover { color: var(--ink); }
 .foot__nav a span { color: var(--ink-mute); font-size: 0.86em; }
+
+/* The parent site: its own line and the accent ink, so it reads as an
+   affiliation rather than one more release link. */
+.foot__parent { margin: 0.9rem 0 0; }
+.foot__parent a {
+  display: inline-flex; align-items: baseline; gap: 0.25em;
+  color: var(--c-accent); font-size: var(--fs-small); line-height: 1.5;
+  text-decoration: none; border-bottom: 1px solid transparent;
+  transition: border-color var(--dur) var(--ease);
+}
+.foot__parent a:hover { border-bottom-color: currentColor; }
+.foot__parent a span { font-size: 0.82em; opacity: 0.75; }
 
 .foot__base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
 .foot__base p { margin: 0; font-size: var(--fs-micro); color: var(--ink-mute); }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { COVER, SITE } from '@/content'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { COVER, SITE, UI } from '@/content'
+import { GROUP, groupReleases } from '@/data/group'
 import { useI18n } from '@/composables/useI18n'
 import { useScrollSpy } from '@/composables/useScrollSpy'
 import { useHeroVisible } from '@/composables/useHeroVisible'
@@ -26,6 +27,52 @@ const ACTIONS = [
   { id: 'report', href: 'https://arxiv.org/abs/2511.17441', primary: false, label: { en: 'Report', zh: '报告' } },
   { id: 'github', href: 'https://github.com/FlagOpen/RoboCOIN', primary: false, label: { en: 'GitHub', zh: 'GitHub' } },
 ] as const
+
+/**
+ * The family menu, centred in the bar: the group hub and the two releases.
+ * A disclosure rather than an ARIA menu — the panel is a short list of links,
+ * so Tab is the right way through it and nothing needs custom key handling.
+ */
+const groupRows = groupReleases('robocoin')
+const groupOpen = ref(false)
+const groupWrap = ref<HTMLElement | null>(null)
+
+function openGroup() {
+  groupOpen.value = true
+}
+
+/**
+ * Hover keeps the menu open; it closes on leave unless the keyboard is already
+ * inside the panel. Focus on the trigger alone does not hold it open — a click
+ * leaves the button focused, and the menu should still go when the pointer does.
+ */
+function onGroupMouseLeave() {
+  const panel = groupWrap.value?.querySelector('.nav__group-menu')
+  if (panel?.contains(document.activeElement)) return
+  closeGroup()
+}
+
+function closeGroup(returnFocus = false) {
+  if (!groupOpen.value) return
+  groupOpen.value = false
+  if (returnFocus) {
+    groupWrap.value?.querySelector<HTMLButtonElement>('.nav__group-trigger')?.focus()
+  }
+}
+
+function onGroupFocusOut(event: FocusEvent) {
+  const wrap = groupWrap.value
+  if (!wrap || !wrap.contains(event.relatedTarget as Node | null)) closeGroup()
+}
+
+function onGroupPointer(event: PointerEvent) {
+  if (!groupOpen.value) return
+  const wrap = groupWrap.value
+  if (!wrap || !wrap.contains(event.target as Node)) closeGroup()
+}
+
+onMounted(() => document.addEventListener('pointerdown', onGroupPointer))
+onBeforeUnmount(() => document.removeEventListener('pointerdown', onGroupPointer))
 </script>
 
 <template>
@@ -78,6 +125,70 @@ const ACTIONS = [
         </button>
       </nav>
     </div>
+    <!-- The family: centred on the bar at wide widths, its own row on phones. -->
+    <div
+      ref="groupWrap"
+      class="nav__group"
+      :class="{ 'is-open': groupOpen }"
+      @mouseenter="openGroup"
+      @mouseleave="onGroupMouseLeave"
+      @focusout="onGroupFocusOut"
+      @keydown.esc="closeGroup(true)"
+    >
+      <button
+        class="nav__group-trigger"
+        type="button"
+        aria-haspopup="true"
+        aria-controls="group-menu"
+        :aria-expanded="groupOpen"
+        @click="openGroup"
+      >
+        <!-- three stacked planes: this release plus its siblings and the page
+             above them, which is what the panel lists -->
+        <svg class="nav__group-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+          <path d="M8 2.1 13.2 4.2 8 6.3 2.8 4.2 8 2.1Z" />
+          <path d="M2.8 8.1 8 10.2 13.2 8.1" />
+          <path d="M2.8 11.6 8 13.7 13.2 11.6" />
+        </svg>
+        {{ t(UI.moreResearch) }}
+        <svg class="nav__group-chev" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true">
+          <path d="M1 1l4 4 4-4" />
+        </svg>
+      </button>
+
+      <nav id="group-menu" class="nav__group-menu" :aria-label="t(UI.groupMenu)">
+        <a
+          class="nav__group-item nav__group-item--home"
+          :href="GROUP.home"
+          target="_blank"
+          rel="noopener noreferrer"
+          @click="closeGroup()"
+        >
+          <span class="nav__group-year">{{ t(UI.groupTag) }}</span>
+          <span class="nav__group-name">{{ t(UI.groupName) }}</span>
+          <span class="nav__group-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="nav__group-rule" aria-hidden="true" />
+
+        <a
+          v-for="row in groupRows"
+          :key="row.id"
+          class="nav__group-item"
+          :href="row.href"
+          :target="row.current ? undefined : '_blank'"
+          :rel="row.current ? undefined : 'noopener noreferrer'"
+          :aria-current="row.current ? 'page' : undefined"
+          @click="closeGroup()"
+        >
+          <span class="nav__group-year">{{ row.year }}</span>
+          <span class="nav__group-name">{{ row.name }}</span>
+          <span v-if="row.current" class="nav__group-dot" aria-hidden="true" />
+          <span v-else class="nav__group-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+
     <div class="nav__progress" :style="{ transform: `scaleX(${progress})` }" aria-hidden="true" />
   </header>
 </template>
@@ -88,8 +199,10 @@ const ACTIONS = [
 .nav__inner {
   height: var(--nav-h);
   display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
-  width: min(100% - var(--page-gutter) * 2, calc(var(--article-w) + var(--toc-w) + var(--toc-gap)));
-  margin-left: max(1.25rem, calc(50% - var(--article-w) / 2 - var(--toc-w) - var(--toc-gap)));
+  /* The bar runs from the contents rail to the notes rail, so the resource
+     links end where the margin notes end rather than where the article does. */
+  width: min(calc(100% - 2.5rem), calc(var(--article-w) + (var(--toc-w) + var(--toc-gap)) * 2));
+  margin-inline: auto;
 }
 .nav__brand { display: flex; align-items: center; gap: 0.72rem; flex: none; }
 .nav__rule { width: 1px; height: 20px; background: var(--line-strong); flex: none; }
@@ -112,6 +225,54 @@ const ACTIONS = [
 .nav__theme:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .nav__theme svg { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .nav__progress { height: 1px; background: var(--c-accent); transform-origin: 0 50%; opacity: 0.65; transition: transform 90ms linear; }
+
+/* ---- the family menu ----
+   One control, centred on the bar, names the work around the release: the
+   group hub and the two corpora. Set as type like the rest of the masthead,
+   not as a chip; the panel borrows the paper, rule and shadow of the page. */
+.nav__group { position: absolute; left: 50%; top: calc(var(--nav-h) / 2); transform: translate(-50%, -50%); z-index: 2; }
+.nav__group-trigger {
+  display: inline-flex; align-items: center; gap: 0.42rem;
+  padding: 0.2rem 0; border: 0; background: none;
+  font: inherit; font-size: var(--fs-small); font-weight: 550; line-height: 1.2;
+  color: var(--ink-soft); cursor: pointer; transition: color var(--dur) var(--ease);
+}
+.nav__group-trigger:hover, .nav__group.is-open .nav__group-trigger { color: var(--ink); }
+.nav__group-trigger:focus-visible { outline: var(--focus); outline-offset: 3px; border-radius: 2px; }
+.nav__group-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.nav__group-chev {
+  flex: none; fill: none; stroke: currentColor; stroke-width: 1.4;
+  stroke-linecap: round; stroke-linejoin: round; opacity: 0.55;
+  transition: transform var(--dur-1) var(--ease), opacity var(--dur-1) var(--ease);
+}
+.nav__group.is-open .nav__group-chev { transform: rotate(180deg); opacity: 1; }
+.nav__group-menu {
+  position: absolute; top: calc(100% + 0.7rem); left: 50%; width: 264px;
+  max-width: calc(100vw - 2rem); padding: 0.35rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+  box-shadow: var(--e-2); opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translate(-50%, -4px);
+  transition: opacity var(--dur-1) var(--ease), transform var(--dur-1) var(--ease), visibility var(--dur-1) var(--ease);
+}
+.nav__group.is-open .nav__group-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
+/* An invisible strip across the 0.7rem gap, so the pointer can travel from
+   the trigger down to the panel without leaving the wrapper and closing it. */
+.nav__group-menu::before { content: ''; position: absolute; top: -0.75rem; left: 0; right: 0; height: 0.75rem; }
+.nav__group-item {
+  display: flex; align-items: baseline; gap: 0.55rem; padding: 0.5rem 0.6rem;
+  border-radius: var(--r-sm); text-decoration: none; transition: background var(--dur-1) var(--ease);
+}
+.nav__group-item:hover, .nav__group-item:focus-visible { background: var(--surface-2); text-decoration: none; }
+.nav__group-item:focus-visible { outline: var(--focus); outline-offset: -2px; }
+.nav__group-item--home { padding-block: 0.55rem; }
+.nav__group-name { color: var(--ink); font-size: var(--fs-small); font-weight: 600; line-height: 1.3; }
+.nav__group-year {
+  flex: none; width: 2.2rem; font-family: var(--ff-mono); font-size: var(--fs-tick);
+  letter-spacing: 0.08em; color: var(--ink-mute);
+}
+.nav__group-arrow { margin-left: auto; align-self: center; color: var(--ink-mute); font-size: 0.82em; }
+.nav__group-dot { flex: none; align-self: center; width: 5px; height: 5px; margin-left: auto; border-radius: 50%; background: var(--c-accent); }
+.nav__group-rule { height: 1px; margin: 0.3rem 0.55rem; background: var(--line); }
 
 @media (max-width: 1180px) { .nav__link-wrap { display: none; } }
 @media (max-width: 640px) {
@@ -139,6 +300,16 @@ const ACTIONS = [
   .nav__wordmark { height: 20px; top: 0; }
   .nav__actions { gap: 0.45rem; }
   .nav__inner { width: calc(100% - 1.6rem); }
+}
+/* A phone cannot hold the brand, the centred menu and the resource links on
+   one line: the family menu takes a second, centred row, and the document is
+   inset by that row through --nav-row2. */
+@media (max-width: 860px) {
+  .nav__group {
+    position: static; transform: none;
+    display: flex; align-items: center; justify-content: center;
+    height: var(--nav-row2); border-top: 1px solid var(--line);
+  }
 }
 @media (max-width: 1359px) {
   .nav__inner { width: min(100% - 2.5rem, var(--article-w)); margin-inline: auto; }

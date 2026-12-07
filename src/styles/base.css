@@ -9,7 +9,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-h) + 16px);
+  scroll-padding-top: calc(var(--nav-h) + var(--nav-row2) + 16px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -37,7 +37,7 @@ body {
   /* The bar is fixed across the top and the contents column is fixed at the
      left, so the document is inset by both. Below the breakpoint the contents
      column folds away and the page takes the width back. */
-  padding-top: var(--nav-h);
+  padding-top: calc(var(--nav-h) + var(--nav-row2));
 }
 
 img, video, canvas, svg { display: block; max-width: 100%; }

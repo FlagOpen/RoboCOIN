@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-07T09:47:43.800Z",
-  "asOf": "2026-12-06",
-  "total": 100237245,
+  "generatedAt": "2026-12-07T20:50:20.735Z",
+  "asOf": "2026-12-07",
+  "total": 100310076,
   "repos": 1677,
   "series": [
     [
@@ -390,20 +390,24 @@
     ],
     [
       "2026-12-06",
-      100237245
+      100236196
+    ],
+    [
+      "2026-12-07",
+      100310076
     ]
   ],
   "top": [
     {
       "repo": "RoboCOIN/Agilex_Split_Aloha_make_hamburger",
       "source": "modelscope",
-      "downloads": 1834981,
+      "downloads": 1834982,
       "url": "https://modelscope.cn/datasets/RoboCOIN/Agilex_Split_Aloha_make_hamburger"
     },
     {
       "repo": "RoboCOIN/Agilex_Split_Aloha_pull_zipper",
       "source": "modelscope",
-      "downloads": 1563724,
+      "downloads": 1563725,
       "url": "https://modelscope.cn/datasets/RoboCOIN/Agilex_Split_Aloha_pull_zipper"
     },
     {
@@ -415,31 +419,31 @@
     {
       "repo": "RoboCOIN/RMC-AIDA-L_desktop_organization",
       "source": "modelscope",
-      "downloads": 790587,
+      "downloads": 790588,
       "url": "https://modelscope.cn/datasets/RoboCOIN/RMC-AIDA-L_desktop_organization"
     },
     {
       "repo": "RoboCOIN/RMC-AIDA-L_fold_shirt",
       "source": "modelscope",
-      "downloads": 739851,
+      "downloads": 739852,
       "url": "https://modelscope.cn/datasets/RoboCOIN/RMC-AIDA-L_fold_shirt"
     },
     {
       "repo": "RoboCOIN/Agilex_Split_Aloha_pour_drink",
       "source": "modelscope",
-      "downloads": 727054,
+      "downloads": 727055,
       "url": "https://modelscope.cn/datasets/RoboCOIN/Agilex_Split_Aloha_pour_drink"
     },
     {
       "repo": "RoboCOIN/RMC-AIDA-L_pull_open_bag",
       "source": "modelscope",
-      "downloads": 653574,
+      "downloads": 653575,
       "url": "https://modelscope.cn/datasets/RoboCOIN/RMC-AIDA-L_pull_open_bag"
     },
     {
       "repo": "RoboCOIN/Agilex_Split_Aloha_desktop_organization",
       "source": "modelscope",
-      "downloads": 641620,
+      "downloads": 641621,
       "url": "https://modelscope.cn/datasets/RoboCOIN/Agilex_Split_Aloha_desktop_organization"
     },
     {
@@ -451,7 +455,7 @@
     {
       "repo": "RoboCOIN/Agilex_Cobot_Magic_storage_towel",
       "source": "modelscope",
-      "downloads": 603696,
+      "downloads": 603697,
       "url": "https://modelscope.cn/datasets/RoboCOIN/Agilex_Cobot_Magic_storage_towel"
     }
   ]

@@ -678,8 +678,8 @@ export const CITATION = {
 export const FOOTER = {
   releaseTitle: b('Release', '发布'),
   releaseBody: b(
-    'Dataset, schema and toolchain are released for research use. See the repository for the current license and access terms.',
-    '数据集、模式与工具链面向研究用途发布。当前许可与访问条款见代码仓库。',
+    'Dataset, schema and toolchain are released under Apache-2.0.',
+    '数据集、模式与工具链均以 Apache-2.0 发布。',
   ),
   contactTitle: b('Contact', '联系'),
   contactBody: b('Questions, corrections and new-platform contributions are handled through GitHub issues.', '问题、勘误与新平台接入请通过 GitHub issues 处理。'),

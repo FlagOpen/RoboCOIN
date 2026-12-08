@@ -23,9 +23,9 @@ const links = [
         <section class="foot__col">
           <h3 class="foot__h">{{ t({ en: 'License', zh: '许可' }) }}</h3>
           <p class="foot__p">
-            {{ t({ en: 'Code is released under Apache-2.0; documentation and released data are distributed under CC BY-NC 4.0. Non-commercial research and educational use is permitted with attribution; commercial use requires separate agreement.', zh: '代码以 Apache-2.0 发布；文档与已发布数据以 CC BY-NC 4.0 分发。允许带署名的非商业研究与教育用途；商业用途需另行协议。' }) }}
+            {{ t({ en: 'Code and released data are both distributed under Apache-2.0. Use, modification and redistribution are permitted, including commercial use, provided the license notice and attribution are kept.', zh: '代码与已发布数据均以 Apache-2.0 分发。允许使用、修改与再分发（含商业用途），需保留许可声明与署名。' }) }}
           </p>
-          <a class="foot__license" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>
+          <a class="foot__license" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0</a>
         </section>
 
         <section class="foot__col">

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T11:51:32.131Z",
-  "papersWithAffiliations": 139,
+  "generatedAt": "2026-12-08T19:36:11.979Z",
+  "papersWithAffiliations": 140,
   "items": [
     {
       "code": "CN",
@@ -19,16 +19,16 @@
     {
       "code": "US",
       "name": "美国",
-      "papers": 15,
-      "mentions": 20,
-      "units": 15
+      "papers": 16,
+      "mentions": 21,
+      "units": 16
     },
     {
       "code": "KR",
       "name": "韩国",
-      "papers": 6,
-      "mentions": 8,
-      "units": 6
+      "papers": 7,
+      "mentions": 10,
+      "units": 7
     },
     {
       "code": "AU",

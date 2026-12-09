@@ -10,7 +10,7 @@ const rows = [
   { kind: 'academic', items: INSTITUTIONS.slice(1, 8) },
   { kind: 'academic', items: INSTITUTIONS.slice(8, 14) },
   { kind: 'industry', items: INSTITUTIONS.slice(14, 20) },
-  { kind: 'industry', items: INSTITUTIONS.slice(20, 25) },
+  { kind: 'industry', items: INSTITUTIONS.slice(20, 26) },
 ]
 </script>
 

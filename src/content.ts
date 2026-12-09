@@ -632,6 +632,7 @@ export const INSTITUTIONS: Institution[] = [
   { name: b('Booster Robotics', '加速进化'), logo: 'logos/institutions/booster.webp', href: 'https://www.booster.tech' },
   { name: b('PsiBot', '灵初智能'), logo: 'logos/institutions/psibot.webp', href: 'https://www.psibot.ai' },
   { name: b('DORA Community', 'DORA 社区'), logo: 'logos/institutions/dora.webp', href: 'https://doracc.com' },
+  { name: b('OpenLET', 'OpenLET'), logo: 'logos/institutions/openlet.webp' },
 ]
 
 /* ----------------------------------------------------------------- release */

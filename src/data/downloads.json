@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T15:22:24.439Z",
-  "asOf": "2026-12-09",
-  "total": 100383771,
+  "generatedAt": "2026-12-11T00:18:24.582Z",
+  "asOf": "2026-12-10",
+  "total": 100439150,
   "repos": 1677,
   "series": [
     [
@@ -402,7 +402,11 @@
     ],
     [
       "2026-12-09",
-      100383771
+      100382722
+    ],
+    [
+      "2026-12-10",
+      100439150
     ]
   ],
   "top": [
@@ -427,13 +431,13 @@
     {
       "repo": "RoboCOIN/RMC-AIDA-L_desktop_organization",
       "source": "modelscope",
-      "downloads": 790589,
+      "downloads": 790590,
       "url": "https://modelscope.cn/datasets/RoboCOIN/RMC-AIDA-L_desktop_organization"
     },
     {
       "repo": "RoboCOIN/RMC-AIDA-L_fold_shirt",
       "source": "modelscope",
-      "downloads": 739853,
+      "downloads": 739854,
       "url": "https://modelscope.cn/datasets/RoboCOIN/RMC-AIDA-L_fold_shirt"
     },
     {
@@ -445,7 +449,7 @@
     {
       "repo": "RoboCOIN/RMC-AIDA-L_pull_open_bag",
       "source": "modelscope",
-      "downloads": 653576,
+      "downloads": 653579,
       "url": "https://modelscope.cn/datasets/RoboCOIN/RMC-AIDA-L_pull_open_bag"
     },
     {

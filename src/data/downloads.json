@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-11T16:22:28.059Z",
-  "asOf": "2026-12-10",
-  "total": 100439150,
+  "generatedAt": "2026-12-12T00:36:21.951Z",
+  "asOf": "2026-12-11",
+  "total": 100513892,
   "repos": 1677,
   "series": [
     [
@@ -406,20 +406,24 @@
     ],
     [
       "2026-12-10",
-      100439150
+      100438101
+    ],
+    [
+      "2026-12-11",
+      100513892
     ]
   ],
   "top": [
     {
       "repo": "RoboCOIN/Agilex_Split_Aloha_make_hamburger",
       "source": "modelscope",
-      "downloads": 1834983,
+      "downloads": 1834984,
       "url": "https://modelscope.cn/datasets/RoboCOIN/Agilex_Split_Aloha_make_hamburger"
     },
     {
       "repo": "RoboCOIN/Agilex_Split_Aloha_pull_zipper",
       "source": "modelscope",
-      "downloads": 1563726,
+      "downloads": 1563727,
       "url": "https://modelscope.cn/datasets/RoboCOIN/Agilex_Split_Aloha_pull_zipper"
     },
     {

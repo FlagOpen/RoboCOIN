@@ -1,27 +1,34 @@
 {
-  "generatedAt": "2026-12-12T15:34:59.244Z",
-  "papersWithAffiliations": 150,
+  "generatedAt": "2026-12-12T23:11:16.053Z",
+  "papersWithAffiliations": 152,
   "items": [
     {
       "code": "CN",
       "name": "中国",
-      "papers": 129,
-      "mentions": 366,
-      "units": 180
+      "papers": 131,
+      "mentions": 375,
+      "units": 187
     },
     {
       "code": "HK",
       "name": "中国香港",
-      "papers": 27,
-      "mentions": 35,
-      "units": 10
+      "papers": 28,
+      "mentions": 36,
+      "units": 11
     },
     {
       "code": "US",
       "name": "美国",
-      "papers": 17,
-      "mentions": 23,
-      "units": 18
+      "papers": 18,
+      "mentions": 24,
+      "units": 19
+    },
+    {
+      "code": "ZZ",
+      "name": "未知",
+      "papers": 8,
+      "mentions": 9,
+      "units": 9
     },
     {
       "code": "KR",
@@ -31,17 +38,10 @@
       "units": 7
     },
     {
-      "code": "ZZ",
-      "name": "未知",
-      "papers": 7,
-      "mentions": 8,
-      "units": 8
-    },
-    {
       "code": "SG",
       "name": "新加坡",
-      "papers": 5,
-      "mentions": 7,
+      "papers": 6,
+      "mentions": 8,
       "units": 4
     },
     {

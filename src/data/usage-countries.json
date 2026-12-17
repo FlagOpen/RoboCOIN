@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-16T18:03:55.287Z",
-  "papersWithAffiliations": 154,
+  "generatedAt": "2026-12-17T07:14:31.680Z",
+  "papersWithAffiliations": 155,
   "items": [
     {
       "code": "CN",
       "name": "中国",
-      "papers": 131,
-      "mentions": 375,
+      "papers": 132,
+      "mentions": 377,
       "units": 187
     },
     {
@@ -61,9 +61,9 @@
     {
       "code": "GB",
       "name": "英国",
-      "papers": 3,
-      "mentions": 3,
-      "units": 3
+      "papers": 4,
+      "mentions": 4,
+      "units": 4
     },
     {
       "code": "MO",

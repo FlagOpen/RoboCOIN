@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-17T14:27:31.468Z",
-  "papersWithAffiliations": 155,
+  "generatedAt": "2026-12-18T06:32:30.205Z",
+  "papersWithAffiliations": 156,
   "items": [
     {
       "code": "CN",
       "name": "中国",
-      "papers": 132,
-      "mentions": 377,
-      "units": 187
+      "papers": 133,
+      "mentions": 379,
+      "units": 188
     },
     {
       "code": "HK",
@@ -19,8 +19,8 @@
     {
       "code": "US",
       "name": "美国",
-      "papers": 19,
-      "mentions": 26,
+      "papers": 20,
+      "mentions": 27,
       "units": 21
     },
     {

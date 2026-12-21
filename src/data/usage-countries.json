@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T13:29:10.123Z",
-  "papersWithAffiliations": 156,
+  "generatedAt": "2026-12-21T07:14:01.182Z",
+  "papersWithAffiliations": 157,
   "items": [
     {
       "code": "CN",
@@ -24,18 +24,18 @@
       "units": 21
     },
     {
+      "code": "KR",
+      "name": "韩国",
+      "papers": 9,
+      "mentions": 14,
+      "units": 8
+    },
+    {
       "code": "ZZ",
       "name": "未知",
       "papers": 9,
       "mentions": 10,
       "units": 10
-    },
-    {
-      "code": "KR",
-      "name": "韩国",
-      "papers": 8,
-      "mentions": 12,
-      "units": 8
     },
     {
       "code": "SG",

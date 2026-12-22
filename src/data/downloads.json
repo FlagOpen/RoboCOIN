@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-21T16:56:01.451Z",
-  "asOf": "2026-12-20",
-  "total": 101020566,
+  "generatedAt": "2026-12-22T07:30:33.127Z",
+  "asOf": "2026-12-21",
+  "total": 101053940,
   "repos": 1677,
   "series": [
     [
@@ -446,68 +446,72 @@
     ],
     [
       "2026-12-20",
-      101020566
+      101019517
+    ],
+    [
+      "2026-12-21",
+      101053940
     ]
   ],
   "top": [
     {
       "repo": "RoboCOIN/Agilex_Split_Aloha_make_hamburger",
       "source": "modelscope",
-      "downloads": 1850388,
+      "downloads": 1850389,
       "url": "https://modelscope.cn/datasets/RoboCOIN/Agilex_Split_Aloha_make_hamburger"
     },
     {
       "repo": "RoboCOIN/Agilex_Split_Aloha_pull_zipper",
       "source": "modelscope",
-      "downloads": 1577710,
+      "downloads": 1577711,
       "url": "https://modelscope.cn/datasets/RoboCOIN/Agilex_Split_Aloha_pull_zipper"
     },
     {
       "repo": "RoboCOIN/AgiBot-g1_picks_up_parts_b",
       "source": "modelscope",
-      "downloads": 905041,
+      "downloads": 905043,
       "url": "https://modelscope.cn/datasets/RoboCOIN/AgiBot-g1_picks_up_parts_b"
     },
     {
       "repo": "RoboCOIN/RMC-AIDA-L_desktop_organization",
       "source": "modelscope",
-      "downloads": 790594,
+      "downloads": 790596,
       "url": "https://modelscope.cn/datasets/RoboCOIN/RMC-AIDA-L_desktop_organization"
     },
     {
       "repo": "RoboCOIN/RMC-AIDA-L_fold_shirt",
       "source": "modelscope",
-      "downloads": 739858,
+      "downloads": 739860,
       "url": "https://modelscope.cn/datasets/RoboCOIN/RMC-AIDA-L_fold_shirt"
     },
     {
       "repo": "RoboCOIN/Agilex_Split_Aloha_pour_drink",
       "source": "modelscope",
-      "downloads": 733527,
+      "downloads": 733528,
       "url": "https://modelscope.cn/datasets/RoboCOIN/Agilex_Split_Aloha_pour_drink"
     },
     {
       "repo": "RoboCOIN/RMC-AIDA-L_pull_open_bag",
       "source": "modelscope",
-      "downloads": 653583,
+      "downloads": 653585,
       "url": "https://modelscope.cn/datasets/RoboCOIN/RMC-AIDA-L_pull_open_bag"
     },
     {
       "repo": "RoboCOIN/Agilex_Split_Aloha_desktop_organization",
       "source": "modelscope",
-      "downloads": 643930,
+      "downloads": 643931,
       "url": "https://modelscope.cn/datasets/RoboCOIN/Agilex_Split_Aloha_desktop_organization"
     },
     {
       "repo": "RoboCOIN/AgiBot-g1_picks_up_battery_a",
       "source": "modelscope",
-      "downloads": 628780,
+      "downloads": 628782,
       "url": "https://modelscope.cn/datasets/RoboCOIN/AgiBot-g1_picks_up_battery_a"
     },
     {
       "repo": "RoboCOIN/Agilex_Cobot_Magic_storage_towel",
       "source": "modelscope",
-      "downloads": 608420,
+      "downloads": 608421,
       "url": "https://modelscope.cn/datasets/RoboCOIN/Agilex_Cobot_Magic_storage_towel"
     }
   ]

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-25T14:50:49.841Z",
-  "asOf": "2026-12-24",
-  "total": 101181731,
+  "generatedAt": "2026-12-26T07:14:38.744Z",
+  "asOf": "2026-12-25",
+  "total": 101229435,
   "repos": 1677,
   "series": [
     [
@@ -462,7 +462,11 @@
     ],
     [
       "2026-12-24",
-      101181731
+      101180682
+    ],
+    [
+      "2026-12-25",
+      101229435
     ]
   ],
   "top": [
@@ -481,7 +485,7 @@
     {
       "repo": "RoboCOIN/AgiBot-g1_picks_up_parts_b",
       "source": "modelscope",
-      "downloads": 905043,
+      "downloads": 905045,
       "url": "https://modelscope.cn/datasets/RoboCOIN/AgiBot-g1_picks_up_parts_b"
     },
     {

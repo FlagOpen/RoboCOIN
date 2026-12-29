@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T17:54:51.878Z",
-  "asOf": "2026-12-27",
-  "total": 101399354,
+  "generatedAt": "2026-12-29T08:18:17.776Z",
+  "asOf": "2026-12-28",
+  "total": 101929394,
   "repos": 1677,
   "series": [
     [
@@ -474,7 +474,11 @@
     ],
     [
       "2026-12-27",
-      101399354
+      101398305
+    ],
+    [
+      "2026-12-28",
+      101929394
     ]
   ],
   "top": [
@@ -535,7 +539,7 @@
     {
       "repo": "RoboCOIN/Agilex_Cobot_Magic_storage_towel",
       "source": "modelscope",
-      "downloads": 608421,
+      "downloads": 608422,
       "url": "https://modelscope.cn/datasets/RoboCOIN/Agilex_Cobot_Magic_storage_towel"
     }
   ]
